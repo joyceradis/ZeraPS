@@ -1,0 +1,1459 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-eLhylc+f/RIDe+K+RYFPzL8BVgBAVQ5PidJ0rJub9Q4='; base-uri 'none'; form-action 'none'">
+<title>ZERA · PS, APS e Ambulatório</title>
+<style>:root{--bg:#f4f7f8;--line:#dfe6e9;--ink:#182e3d;--muted:#576c7b;--accent:#076c61;--soft:#eaf6f3;font:15px/1.45 system-ui,sans-serif;color:var(--ink);background:var(--bg);font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,ol{margin:0}
+button,input,select{font:inherit;color:inherit;min-width:0}
+button,summary,select{cursor:pointer}
+button{border:1px solid #ccd7dc;border-radius:8px;background:#fff;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:600;font-size:14px;padding:10px 15px;transition:background .15s}
+button:hover,summary:hover{background:#f1f6f6}
+button.primary{background:var(--accent);color:white;border-color:transparent}
+.primary:hover{background:#05564e}
+.bare,nav button{background:none;border-color:transparent;color:var(--muted)}
+.bare{padding:7px;font-size:13px}
+:focus-visible,.search:focus-within{outline:3px solid #347acc;outline-offset:2px}
+svg{flex:none}
+.wrap{max-width:1260px;padding:0 40px;margin:auto}
+header{background:white;border-bottom:1px solid var(--line)}
+header .wrap,.brand,.demo,nav,.line,.heading,.meta,.sub,.status,.badge,.search,.lead,.action,.buttons,.options,.switch,aside,.stat,.totals{display:flex;align-items:center}
+header .wrap,.heading,.line,.stat,.action,.totals{justify-content:space-between;gap:14px}
+header .wrap{height:76px}
+.brand{font-size:20px;letter-spacing:1.6px;font-weight:750;gap:10px}
+.brand span{font-weight:500;font-size:15px;color:var(--muted);letter-spacing:0;border-left:1px solid var(--line);margin-left:4px;padding-left:15px}
+.demo{font-weight:500;font-size:13px;color:#53697a;gap:7px}
+nav{align-self:stretch;gap:10px}
+nav button{border:0;border-radius:0;padding:1px 14px 0;border-bottom:3px solid transparent;height:100%}
+nav [aria-pressed=true]{color:var(--accent);border-color:currentColor}
+.heading{padding:31px 0 23px}
+h1{font-size:clamp(23px,2.1vw,29px);letter-spacing:-.9px;font-weight:650}
+h2,h3{font-weight:650;letter-spacing:-.45px;font-size:19px}
+h3{font-size:17px}
+p{color:var(--muted);font-size:14px;margin:8px 0 18px}
+.workspace,.stats,.calc{display:grid;gap:22px;grid-template-columns: minmax(290px,28%) minmax(0,1fr);align-items:start}
+.box{border-radius:14px;background:white;border:1px solid var(--line);box-shadow:0 2px 4px #143b4b04;min-width:0}
+.queue{overflow:hidden}
+.queue .line{padding:20px 20px 16px}
+.count{display:inline-block;background:#edf2f4;border-radius:6px;color:var(--muted);font-size:13px;font-weight:600;margin-left:5px;padding:1px 7px;vertical-align:2px}
+select{font-size:13px;padding:4px;border:none;background:white;color:var(--muted)}
+.search{margin:0 19px 17px;padding:9px 12px;gap:8px;color:var(--muted);border:1px solid #d7e0e4;border-radius:8px}
+input{background:none;border:0;padding:0}
+.search input{font-size:14px;flex:1;outline:none}
+input::placeholder{color:#657985}
+kbd{border:1px solid var(--line);border-radius:4px;padding:0 6px;font:13px/20px system-ui}
+#rows{max-height:660px;overflow:auto}
+.row{border:0;border-radius:0;border-top:1px solid #e8edef;padding:18px 21px;display:block;width:100%;text-align:left}
+.row>span:first-child{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.row b{font-size:15px;font-weight:650}
+.row[aria-pressed=true]{background:#ebf6f3;box-shadow:inset 4px 0 var(--accent);color:var(--accent)}
+.row:focus-visible{outline-offset:-4px}
+.status{font-size:13px;gap:8px;color:#425968;font-weight:450}
+time,small{color:var(--muted);font-weight:400;font-size:13px}
+.row time{font-size:12px}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--dot);flex:none}
+.amber{--dot:#c97a12;--tint:#fff4de;--fg:#875006}
+.teal{--dot:#20867f;--tint:#e7f5f3;--fg:#096056}
+.gray{--dot:#6b7d88;--tint:#e9eff3;--fg:#3f5560}
+.case,.padded{padding:28px 32px}
+.meta,.sub,.buttons,.options,aside{gap:10px;flex-wrap:wrap}
+.meta{font-size:14px;color:var(--muted);letter-spacing:.3px;gap:14px}
+.badge{background:var(--tint);color:var(--fg);border-radius:20px;gap:7px;font-size:12px;letter-spacing:0;font-weight:600;padding:4px 11px}
+.case h2{font-size:26px;letter-spacing:-.75px;margin:8px 0 5px}
+.sub{color:var(--muted);font-size:14px;gap:8px}
+.sub svg{width:16px}
+.progress{display:flex;list-style:none;margin:28px 0 25px;padding:0}
+.progress li{display:flex;flex-direction:column;align-items:center;gap:7px;flex:1;position:relative;font-weight:500;font-size:13px;color:var(--muted)}
+.progress li:not(:last-child):after{content:'';position:absolute;left:calc(50% + 20px);width:calc(100% - 40px);top:15px;height:2px;background:#e0e8eb}
+.progress .done:not(:last-child):after{background:#84c7b9}
+.progress span,.symbol{display:grid;place-items:center;border-radius:50%;width:32px;height:32px;background:#f1f4f6;font-weight:650}
+.progress .done,.progress .now{color:var(--accent)}
+.done span{background:#dff3ed}
+.now span{background:var(--accent);box-shadow:0 0 0 4px #e1f4ef;color:white}
+.progress .now{font-weight:700}
+.action{padding:21px;flex-wrap:wrap;background:#eff8f6;border:1px solid #cde8e1;border-radius:11px}
+.lead{gap:14px}
+.lead,.action strong{color:#114941;font-size:17px;font-weight:650}
+.lead p,.confirm p{font-size:14px;font-weight:400;margin:4px 0 0;color:#3f625e}
+.symbol{background:#d8eee8;color:var(--accent);border-radius:10px;width:42px;height:44px;flex:none}
+.symbol svg{width:23px;height:23px}
+.options{justify-content:flex-end;padding:6px 0 11px;gap:6px}
+.options button{font-size:13px;padding:6px 9px}
+aside{padding-bottom:15px;font-size:14px;color:#75460c}
+.confirm{display:block}
+.confirm .buttons{margin-top:15px}
+.hist{border-top:1px solid var(--line);padding:17px 0 8px}
+.timeline summary{list-style:none;display:grid;align-items:center;grid-template-columns:16px 1.45fr 1fr auto 18px;gap:12px;padding:14px 4px;position:relative;font-size:14px;font-weight:500;border-radius:6px}
+summary::-webkit-details-marker{display:none}
+.timeline details:not(:last-child) summary:after,.proof:before{content:'';width:1px;background:#dbe4e7;position:absolute;left:9px;top:50%;height:100%}
+.point{width:11px;height:11px;background:white;border:2px solid #a1b4bc;z-index:1;border-radius:50%}
+details:first-child .point{background:var(--accent);border-color:var(--accent)}
+summary svg{width:15px;color:var(--muted)}
+details[open] summary svg{transform:rotate(90deg)}
+.proof{position:relative;padding:2px 12px 16px 32px;font-size:13px;line-height:1.7;color:var(--muted);overflow-wrap:anywhere}
+.proof:before{top:0}
+footer.wrap{color:var(--muted);font-size:13px;padding-block:20px 36px}
+.empty{padding:20px}
+#live{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.mobile{display:none}
+.stats{grid-template-columns:1.2fr 1fr}
+.stat{padding:13px 0;border-top:1px solid var(--line);font-size:14px}
+.stat strong,.big,.totals strong{color:var(--accent);font-size:17px;font-weight:650}
+.big{font-size:42px;letter-spacing:-1px}
+.bar{margin:20px 0;height:10px;background:#e4efec;border-radius:10px;overflow:hidden}
+.bar span{display:block;background:var(--accent);height:100%}
+.switch{gap:6px}
+.switch [aria-pressed=true]{color:#fff;background:var(--accent);border-color:var(--accent)}
+.table{overflow:auto}
+table{border-collapse:collapse;width:100%;text-align:left;white-space:nowrap;font-size:14px}
+td,th{padding:14px 12px;border-bottom:1px solid var(--line)}
+th{background:#f4f7f8;color:var(--muted);font-size:13px}
+td button{color:var(--accent);padding:6px 10px}
+.calc{grid-template-columns:minmax(300px,37%) minmax(0,1fr)}
+#inputs{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:22px}
+#inputs label,.totals{font-size:13px;color:var(--muted);font-weight:500}
+#inputs input{width:100%;border:1px solid #c6d3d9;border-radius:8px;padding:10px;color:var(--ink);font-size:16px;margin-top:5px}
+.totals{background:var(--soft);padding:16px;border-radius:10px;margin:18px 0;flex-wrap:wrap}
+.totals strong{display:block;font-size:22px}
+.bars{height:100px;display:flex;gap:6px;margin:12px 0 42px}
+.bars>div{position:relative;flex:1;display:flex;align-items:end}
+.bars div div{width:100%;background:#21867a;border-radius:4px 4px 0 0}
+.bars small{position:absolute;top:105%;text-align:center;width:100%}
+#results summary{color:var(--accent);font-weight:600}
+@media(max-width:1000px){
+.wrap{padding-inline:22px}
+.case,.padded{padding:22px}
+.brand span{display:none}
+nav{gap:0}
+nav button{padding-inline:9px}
+.workspace,.calc{gap:15px;grid-template-columns:260px minmax(0,1fr)}
+#inputs{grid-template-columns:1fr}
+.timeline summary{grid-template-columns:16px 1fr auto 16px;gap:4px 10px}
+.timeline small{grid-area:2/2}
+.timeline time{grid-area:1/3}
+.timeline svg{grid-area:1/4}
+}
+@media(max-width:760px){
+header .wrap{height:auto;flex-wrap:wrap;gap:8px;padding-top:14px}
+.brand span{display:inline;font-size:13px;margin:0;padding-left:9px}
+.brand{font-size:16px;gap:7px}
+.brand svg{width:27px}
+.demo{font-size:12px}
+nav{order:3;width:100%;height:46px;justify-content:space-between}
+nav button{font-size:13px;padding-inline:4px;gap:5px}
+.wrap{padding-inline:14px}
+.heading{padding:20px 0 16px;flex-wrap:wrap}
+h1{font-size:22px;line-height:1.2;flex:1}
+.heading button{padding:10px;font-size:13px}
+.workspace,.calc,.stats{display:grid;grid-template-columns:minmax(0,1fr)}
+.queue,.listing .case{display:none}
+.mobile{display:inline-flex;padding:0 0 16px}
+.listing .queue{display:block}
+.progress li{font-size:11px}
+.progress{margin:22px -12px;letter-spacing:-.25px}
+.case,.padded{padding:17px}
+.action{padding:15px;gap:15px}
+.symbol{display:none}
+.action .buttons,.action button{flex:1 0 auto}
+.action .buttons{flex-basis:100%}
+.action .line{display:grid;gap:4px}
+.case h2{font-size:23px}
+.sub{font-size:13px;gap:5px}
+.timeline summary{grid-template-columns:12px 1fr auto 12px;gap:4px 7px;font-size:13px}
+.timeline time,.timeline small{font-size:12px}
+#inputs{grid-template-columns:1fr 1fr}
+input,.search input{font-size:16px}
+.switch{flex-basis:100%}
+}
+@media(max-width:405px){nav svg,.demo svg{display:none}.brand span{font-size:12px}.progress li{font-size:10px}.sub{font-size:12px}.timeline time{grid-row:2}.meta{gap:6px}.timeline .event{grid-column:2/4}}
+@media print{
+@page{size:A4;margin:15mm}
+nav,.queue,.options,.action,button,.heading,.listing .queue,.mobile{display:none!important}
+body,:root{background:white}.wrap,.case{padding:0}.workspace{display:block}.case{border:0}
+.timeline details{break-inside:avoid}
+.timeline summary{padding:7px 4px}
+footer.wrap{font-size:12px}
+}
+
+[hidden]{display:none!important}
+#modules button{min-width:82px;font-size:15px}
+#perspectives{height:51px;border-bottom:1px solid var(--line);margin-top:8px}
+#clear-session{margin-left:4px}
+#clear-session,#measure{border:1px solid var(--line);background:white;padding:7px 10px}
+#measure[aria-pressed=true]{color:var(--accent);background:var(--soft);border-color:#7fbaae}
+dialog{color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:26px;width:min(470px,92vw)}
+dialog::backdrop{background:#12263755}
+dialog .buttons{justify-content:flex-end}
+#ps .notice{margin-top:-12px}
+#ps .workspace{grid-template-columns:minmax(255px,26%) minmax(0,1fr)}
+#ps .action{margin:18px 0;overflow-wrap:anywhere}
+#ps .action p{white-space:pre-wrap}
+#ps .lead{min-width:0;flex:1 1 235px}
+.ps-editor label,.search-label{font-size:14px;font-weight:550}
+#ps select,#ps textarea,#next-task,#aps-search,#copy-fallback{font:inherit;color:var(--ink);border:1px solid #c8d5da;border-radius:8px;padding:10px 12px;background:white}
+#ps textarea{font-size:15px;line-height:1.45;font-weight:400;resize:vertical;width:100%;display:block;min-height:46px;margin-top:6px}
+#ps textarea[readonly]{background:var(--bg)}
+#ps select{margin-left:6px}
+#ps .fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:15px 0 22px}
+#ps .wide{grid-column:1/-1}
+#ps #reassessment{margin-bottom:12px}
+#ps .pass-row{border-top:1px solid var(--line);padding:18px 0;overflow-wrap:anywhere}
+#ps pre,.pass-row p{white-space:pre-wrap;overflow-wrap:anywhere}
+#ps pre{font:inherit;line-height:1.6}
+#ps details{margin-top:16px}
+#ps-rows{max-height:560px;overflow:auto}
+#aps .box{padding:22px}
+#aps-search{display:block;margin-top:8px;width:min(570px,100%);font-size:16px}
+.conditions,.copybar,.table-head,.detail-heading,.check{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.conditions,.copybar{margin-top:18px}
+.conditions label{cursor:pointer;border-radius:8px;padding:9px 12px;border:1px solid var(--line);display:flex;align-items:center;gap:8px;font-size:14px;font-weight:550}
+.conditions label:has(:checked){background:var(--soft);color:var(--accent);border-color:#87c3b8}
+#aps input[type=checkbox]{width:16px;height:16px;accent-color:var(--accent);margin:0}
+#aps .note{margin:12px 0 0}
+#aps button:disabled{opacity:.6;cursor:default}
+#aps .aps-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(270px,28%);gap:18px;margin-top:18px;align-items:start}
+.table-head,.detail-heading{justify-content:space-between;margin-bottom:15px}
+#aps table{table-layout:fixed}
+#aps th,#aps td{white-space:normal;vertical-align:top;overflow-wrap:anywhere;padding:12px 7px;font-size:13px}
+#aps th:nth-child(1){width:21%}
+#aps th:nth-child(2){width:22%}
+#aps th:nth-child(3){width:35%}
+#aps th:nth-child(4){width:22%}
+#aps .row-title{font-size:14px;padding:0;text-align:left;border:none;background:none;color:var(--accent);overflow-wrap:anywhere}
+#aps .row-title[aria-pressed=true]{text-decoration:underline}
+#aps .meta,#aps .check,#count,#copy-status,#base-date{font-size:12px;font-weight:400;color:var(--muted)}
+#aps .meta{display:block;margin-top:5px;letter-spacing:0}
+#aps .check{gap:5px;margin-top:6px}
+.criterion-short+.criterion-short{margin-top:8px}
+.code-button{font-size:12px;padding:4px 6px;margin:0 3px 3px 0;color:var(--accent);overflow-wrap:anywhere;max-width:100%}
+#detail{display:block;color:var(--ink);padding:22px;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;overflow-wrap:anywhere}
+.criterion{border-top:1px solid var(--line);padding-top:14px;margin-top:16px}
+.criterion p,.criterion ul{margin:7px 0}
+.criterion ul{padding-left:18px;font-size:13px}
+.criterion .source{display:inline-block;margin:8px 12px 0 0;color:var(--accent);font-size:13px}
+.code-list{margin-top:12px;font-size:13px}
+#base-date{padding-top:16px}
+#copy-fallback{margin-top:12px;width:100%;height:130px}
+@media(max-width:950px){
+#aps .aps-grid{grid-template-columns:1fr}
+#detail{position:static;max-height:none}
+#modules button{min-width:57px;font-size:14px}
+#ps .workspace{grid-template-columns:220px minmax(0,1fr)}
+.demo svg{display:none}
+}
+@media(max-width:840px){
+header .wrap{height:auto;gap:6px;flex-wrap:wrap;padding-top:12px}
+#modules{order:3;display:flex;width:100%;height:46px;gap:12px;justify-content:space-around}
+#modules button{flex:1}
+#ps .workspace{grid-template-columns:minmax(0,1fr)}
+#ps .queue{display:block}
+#ps-rows{display:flex;overflow:auto;max-height:none}
+#ps .row{min-width:204px;padding:14px}
+#ps .queue .line{padding:14px 16px 10px}
+#ps .search{margin:0 16px 12px}
+#ps .fields{gap:10px}
+#ps textarea,#ps select{font-size:16px}
+#ps .heading .buttons{flex-wrap:wrap;gap:6px}
+#ps .heading{align-items:start}
+#ps .heading h1{flex-basis:100%}
+#ps .heading button{padding:9px 11px}
+#ps .notice{margin-top:-4px}
+}
+@media(max-width:650px){
+#ps .fields{grid-template-columns:1fr}
+#aps .box{padding:15px}
+#aps thead{display:none}
+#aps table,#aps tbody,#aps tr,#aps td,#aps th{display:block;width:100%!important}
+#aps td{border:0;padding:6px 0}
+#aps tr{border-bottom:1px solid var(--line);padding:10px 0}
+#aps td:nth-child(3):before{content:"PEC · ";font-weight:bold}
+#aps .check{display:inline-flex;margin-right:6px}
+.conditions{gap:6px}
+.conditions label{padding:8px}
+#next-task,#ps .action .buttons{width:100%}
+#ps .lead{flex-basis:100%}
+.demo{font-size:0;gap:3px}
+#clear-session,#measure{font-size:12px;padding:6px}
+#measure{margin-left:0}
+#perspectives{margin:0}
+#ps .heading .buttons{width:100%}
+#ps .heading .buttons button{flex-grow:1}
+}
+@media(max-width:410px){
+#ps .heading button{font-size:12px;padding:9px 6px}
+#ps .heading button svg{display:none}
+#ps .ps-editor>.line{flex-wrap:wrap}
+#perspectives button{font-size:12px}
+}
+@media print{#modules,#perspectives,#ps .queue,.demo button,dialog{display:none!important}}
+@media(max-width:650px){.demo span{display:none}.demo:before{content:"Simulação";color:var(--muted);font-size:11px}.brand{font-size:14px}}
+@media(max-width:380px){.demo:before{display:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="brand"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#076b61"/><path fill="white" d="M7 7h18l-3 4H7zm12 6h5L13 25H7z"/><path fill="#8bedd2" d="M17 25l4-4h5v4z"/></svg>ZERA</div>
+<nav id="modules" aria-label="Módulos">
+<button data-module="ps" aria-controls="ps" aria-pressed="true">PS</button>
+<button data-module="aps" aria-controls="aps" aria-pressed="false">APS</button>
+<button data-module="amb" aria-controls="amb" aria-pressed="false">Ambulatório</button>
+</nav>
+<div class="demo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 3h8M10 3v6l-6 10q0 2 2 2h12q2 0 2-2L14 9V3M8 14h8"/></svg><span>Simulação local</span><button id="measure" aria-pressed="false">Medição</button><button class="bare" id="clear-session">Limpar sessão</button></div>
+</div></header>
+<main class="wrap">
+<section id="ps" aria-label="Pronto-socorro"></section>
+<section id="aps" aria-label="Atenção primária" hidden><div class="heading"><h1>Atenção primária</h1><button id="new-visit">Limpar consulta</button></div><section class="toolbar box" aria-label="Seleção do roteiro"><label class="search-label" for="aps-search">Buscar registro, campo ou código</label><input id="aps-search" type="search" autocomplete="off" placeholder="Ex.: pés, HbA1c, I10, pressão arterial"><div class="conditions" role="group" aria-label="Linhas de cuidado"><label><input type="checkbox" value="has"> HAS</label><label><input type="checkbox" value="dm"> Diabetes</label><label><input type="checkbox" value="gestacao"> Pré-natal</label><label><input type="checkbox" value="puerperio"> Puerpério</label><label><input type="checkbox" value="mulher"> Saúde da mulher</label></div><p class="note">Referência documental em homologação. Conferir um item não comprova atendimento ou elegibilidade.</p></section>
+<div class="aps-grid"><section class="box" aria-labelledby="table-title"><div class="table-head"><h2 id="table-title">Registros do atendimento</h2><span id="count" role="status"></span></div><p id="aps-empty">Selecione uma condição ou busque qualquer registro.</p><div id="aps-results" hidden><table><thead><tr><th scope="col">Registro</th><th scope="col">Prazo / critério</th><th scope="col">Onde registrar no PEC</th><th scope="col">Código / conferência</th></tr></thead><tbody id="aps-rows"></tbody></table></div><div class="copybar"><button id="copy-soap" type="button">Copiar SOAP em branco</button><button id="copy-map" type="button" disabled>Copiar roteiro</button><span id="copy-status" role="status"></span></div><textarea id="copy-fallback" aria-label="Texto para copiar manualmente" readonly hidden></textarea></section>
+<aside class="box" aria-labelledby="detail-title" id="detail"><div class="detail-heading"><h2 id="detail-title">Detalhes</h2><button type="button" id="close-detail" hidden>Fechar</button></div><div id="detail-content"><p class="note">Selecione um registro para consultar os critérios completos, códigos, responsabilidades e fontes.</p></div></aside></div>
+<footer id="base-date"></footer></section>
+<section id="amb" aria-label="Ambulatório" hidden>
+<nav id="perspectives" aria-label="Perspectivas do Ambulatório"></nav>
+<div id="amb-body"></div></section>
+</main>
+<dialog id="meter-dialog" aria-labelledby="meter-title"><h2 id="meter-title">Esforço na sessão</h2>
+<p>Opcional e local. A contagem pausa nesta janela e quando a aba fica oculta. Uma nova medição substitui a anterior.</p>
+<div id="meter-data"></div><p>Sem textos, identificadores ou envio de dados. Tempo visível não mede tempo poupado.</p>
+<div class="buttons"><button id="meter-clear">Zerar</button><button id="meter-back" autofocus>Voltar</button><button class="primary" id="meter-toggle">Iniciar medição</button></div></dialog>
+<dialog id="clear-dialog" aria-labelledby="clear-title"><h2 id="clear-title">Limpar os três módulos?</h2><p>Esta ação apaga as alterações da sessão e restaura os exemplos fictícios.</p>
+<div class="buttons"><button id="stay" autofocus>Voltar</button><button id="clear-all" class="primary">Limpar todos</button></div></dialog>
+<noscript>Ative o JavaScript local para executar a demonstração.</noscript>
+<footer class="wrap">Somente dados fictícios · Sem uso assistencial · Recarregar reinicia a sessão</footer>
+<div role="status" id="live"></div>
+<script>const headings=['QP','HDA','HPP','EXAME','EXAMES','HD','CONDUTA'];
+function evolution(p){return headings.map(k=>`# ${k}\n${(p[k]?.trim()||'NA').toLocaleUpperCase('pt-BR')}`).join('\n\n')+(p.events.length?'\n\n'+p.events.map(e=>`# EM TEMPO · ${new Date(e.at).toLocaleString('pt-BR')}\n${e.text.toLocaleUpperCase('pt-BR')}`).join('\n\n'):'');}
+
+;
+window.ZERA_APS_DATA={"project":"Zera-APS — roteiro de registro para APS","version":"0.3.0","prepared_on":"2026-11-12","verified_sources":["https://sisaps.saude.gov.br/sistemas/esusaps/docs/guias-preenchimento%20Atual/equipeaps/","https://www.gov.br/saude/pt-br/composicao/saps/publicacoes/fichas-tecnicas/equipe-de-atencao-primaria-e-saude-da-familia","https://www.gov.br/saude/pt-br/composicao/saps/publicacoes/fichas-tecnicas/equipe-de-atencao-primaria-e-saude-da-familia/nota-metodologica-c3-cuidado-na-gestacao-e-puerperio/view","https://www.gov.br/saude/pt-br/composicao/saps/publicacoes/fichas-tecnicas/equipe-de-atencao-primaria-e-saude-da-familia/nota-metodologica-c4-cuidado-da-pessoa-com-diabetes/view","https://www.gov.br/saude/pt-br/composicao/saps/publicacoes/fichas-tecnicas/equipe-de-atencao-primaria-e-saude-da-familia/nota-metodologica-c5-cuidado-da-pessoa-com-hipertensao/view","https://www.gov.br/saude/pt-br/composicao/saps/publicacoes/fichas-tecnicas/equipe-de-atencao-primaria-e-saude-da-familia/nota-metodologica-c7-cuidado-da-mulher-na-prevencao-do-cancer/view","https://www.gov.br/saude/pt-br/composicao/saps/publicacoes/fichas-tecnicas/equipe-de-atencao-primaria-e-saude-da-familia/nota-tecnica-no-8-2026-deaps-saps-ms"],"scope":"Roteiro documental dos componentes C3, C4, C5 e C7; critérios metodológicos conferidos em 02/11/2026 e caminhos/campos confrontados com o Manual PEC 5.6 e o guia e-SUS APS em 12/11/2026. Sem validação na instalação local, integração ou cálculo oficial.","security":{"offline_first":true,"patient_identifiers":false,"real_pec_automation":false,"copy_code_only":true},"rules_engine_contract":{"rule_schema":["id","title","goal","window","actor","pec_location","codes","cautions","conditionals","source","verification"],"case_flags":["has_hypertension_active","has_diabetes_active","is_pregnant","is_puerperal","age_in_years","pec_version","visit_kind","patient_data_available_authorized"],"status_values":["cross_checked_methodology_and_pec_guide","pending_verification"],"warning":"O protótipo independente não verifica registros nem calcula pontuação real dos pacientes."},"cards":[{"id":"has","title":"Hipertensão","indicator":"C5","status":"criteria_cross_checked_2026_11_02","codes":{"ciap2":["K86","K87"],"cid10":["I10","I11","I11.0","I11.9","I12","I12.0","I12.9","I13","I13.0","I13.1","I13.2","I13.9","I15","I15.0","I15.1","I15.2","I15.8","I15.9","O10","O10.0","O10.1","O10.2","O10.3","O10.4","O10.9","O11"]},"rules":[{"id":"C5-A","title":"Consulta médica/enfermagem","goal":"≥1 consulta","window":"últimos 6 meses","actor":"médico ou enfermeiro","pec_location":"Atendimento individual / SOAP → Avaliação → condição correspondente e LPC ativa","codes":[],"cautions":["Não escolher código apenas para pontuar; deve corresponder ao diagnóstico.","PEC ≥5.4.5 habilita inclusão à LPC ao selecionar código; versões anteriores exigem seleção manual da opção.","Teleconsulta: registrar forma de participação e, quando aplicável, SIGTAP 03.01.01.025-0 em Procedimentos administrativos.","Confira vínculo da pessoa à equipe e condição elegível no histórico. O aplicativo não verifica cadastro, vínculo, CBO, envio ou processamento no Siaps."],"conditionals":[],"source":"https://sisaps.saude.gov.br/sistemas/esusaps/docs/guias-preenchimento%20Atual/equipeaps/#cuidado-da-pessoa-com-hipertens%C3%A3o","verification":"cross_checked_methodology_and_pec_guide","reviewed_on":"2026-11-02","methodology_source":"https://www.gov.br/saude/pt-br/composicao/saps/publicacoes/fichas-tecnicas/equipe-de-atencao-primaria-e-saude-da-familia/nota-metodologica-c5-cuidado-da-pessoa-com-hipertensao/view","methodology_section":"Seção 3, item 16; Seção 4, quadro do componente A"},{"id":"C5-B","title":"Aferição da pressão arterial","goal":"≥1 registro","window":"últimos 6 meses","actor":"profissional habilitado conforme modelo de informação","pec_location":"SOAP → Objetivo → Antropometria, sinais vitais e glicemia capilar → Pressão arterial (mmHg)","codes":[{"system":"SIGTAP","value":"03.01.10.003-9"}],"cautions":["Registro do valor no campo nativo pode gerar automaticamente SIGTAP.","Não substituir registro estruturado da PA por texto solto ou mera cópia do código."],"conditionals":[],"source":"https://sisaps.saude.gov.br/sistemas/esusaps/docs/guias-preenchimento%20Atual/equipeaps/#cuidado-da-pessoa-com-hipertens%C3%A3o","verification":"cross_checked_methodology_and_pec_guide","reviewed_on":"2026-11-02","methodology_source":"https://www.gov.br/saude/pt-br/composicao/saps/publicacoes/fichas-tecnicas/equipe-de-atencao-primaria-e-saude-da-familia/nota-metodologica-c5-cuidado-da-pessoa-com-hipertensao/view","methodology_section":"Seção 3, item 16; Seção 4, quadro do componente B"},{"id":"C5-C","title":"Peso e altura simultâneos","goal":"≥1 par de registros no mesmo dia","window":"últimos 12 meses","actor":"profissional habilitado conforme modelo de informação","pec_location":"SOAP → Objetivo → Antropometria, sinais vitais e glicemia capilar → Peso e altura","codes":[{"system":"SIGTAP","value":"01.01.04.002-4","label":"Avaliação antropométrica"},{"system":"SIGTAP","value":"01.01.04.008-3","label":"peso"},{"system":"SIGTAP","value":"01.01.04.007-5","label":"altura"}],"cautions":["Peso e altura precisam ter a mesma data.","O PEC pode incluir os códigos automaticamente ao registrar nos campos."],"conditionals":[],"source":"https://sisaps.saude.gov.br/sistemas/esusaps/docs/guias-preenchimento%20Atual/equipeaps/#cuidado-da-pessoa-com-hipertens%C3%A3o","verification":"cross_checked_methodology_and_pec_guide","reviewed_on":"2026-11-02","methodology_source":"https://www.gov.br/saude/pt-br/composicao/saps/publicacoes/fichas-tecnicas/equipe-de-atencao-primaria-e-saude-da-familia/nota-metodologica-c5-cuidado-da-pessoa-com-hipertensao/view","methodology_section":"Seção 3, item 16; Seção 4, quadro do componente C"},{"id":"C5-D","title":"Visitas domiciliares","goal":"≥2 visitas com intervalo ≥30 dias","window":"últimos 12 meses","actor":"ACS/TACS","pec_location":"e-SUS Território → Visita ao Cidadão → marcar como realizada e preencher “Motivo da visita”","codes":[],"cautions":["Não é tarefa que o médico possa marcar como realizada em nome do ACS.","Sem integração com prontuário, o app apenas informa a regra e não comprova execução.","A nota metodológica dispensa este componente como condicionante de pontuação para eAP tipo 76. Confirme o tipo da equipe; não presumir essa condição na unidade.","A nota considera o registro de Visita ao Cidadão realizado por ACS/TACS, com indicação de visita realizada e preenchimento do motivo; confira a sincronização no fluxo local."],"conditionals":[],"source":"https://sisaps.saude.gov.br/sistemas/esusaps/docs/guias-preenchimento%20Atual/equipeaps/#cuidado-da-pessoa-com-hipertens%C3%A3o","verification":"cross_checked_methodology_and_pec_guide","reviewed_on":"2026-11-02","methodology_source":"https://www.gov.br/saude/pt-br/composicao/saps/publicacoes/fichas-tecnicas/equipe-de-atencao-primaria-e-saude-da-familia/nota-metodologica-c5-cuidado-da-pessoa-com-hipertensao/view","methodology_section":"Seção 3, item 16; Seção 4, quadro do componente D"}]},{"id":"dm","title":"Diabetes","indicator":"C4","status":"criteria_cross_checked_2026_11_02","codes":{"ciap2":["T89","T90"],"cid10":["E10","E11","E14"]},"rules":[{"id":"C4-A","title":"Consulta médica/enfermagem","goal":"≥1 consulta","window":"últimos 6 meses","actor":"médico ou enfermeiro","pec_location":"Atendimento individual → SOAP → Avaliação → condição pertinente e LPC","codes":[],"cautions":["Código deve refletir o diagnóstico correto.","Diferenças de inclusão LPC conforme versão do PEC.","Confira vínculo da pessoa à equipe e condição elegível no histórico. O aplicativo não verifica cadastro, vínculo, CBO, envio ou processamento no Siaps."],"conditionals":[],"source":"https://sisaps.saude.gov.br/sistemas/esusaps/docs/guias-preenchimento%20Atual/equipeaps/#cuidado-da-pessoa-com-diabetes","verification":"cross_checked_methodology_and_pec_guide","reviewed_on":"2026-11-02","methodology_source":"https://www.gov.br/saude/pt-br/composicao/saps/publicacoes/fichas-tecnicas/equipe-de-atencao-primaria-e-saude-da-familia/nota-metodologica-c4-cuidado-da-pessoa-com-diabetes/view","methodology_section":"Seção 3, item 16; Seção 4, quadro do componente A"},{"id":"C4-B","title":"Pressão arterial","goal":"≥1 registro","window":"últimos 6 meses","actor":"profissional habilitado","pec_location":"SOAP → Objetivo → Antropometria, sinais vitais e glicemia capilar → Pressão arterial (mmHg)","codes":[{"system":"SIGTAP","value":"03.01.10.003-9"}],"cautions":["Registre o valor aferido no campo estruturado; copiar ou inserir somente SIGTAP não substitui a medida."],"conditionals":[],"source":"https://sisaps.saude.gov.br/sistemas/esusaps/docs/guias-preenchimento%20Atual/equipeaps/#cuidado-da-pessoa-com-diabetes","verification":"cross_checked_methodology_and_pec_guide","reviewed_on":"2026-11-02","methodology_source":"https://www.gov.br/saude/pt-br/composicao/saps/publicacoes/fichas-tecnicas/equipe-de-atencao-primaria-e-saude-da-familia/nota-metodologica-c4-cuidado-da-pessoa-com-diabetes/view","methodology_section":"Seção 3, item 16; Seção 4, quadro do componente B"},{"id":"C4-C","title":"Peso e altura simultâneos","goal":"≥1 par no mesmo dia","window":"últimos 12 meses","actor":"profissional habilitado","pec_location":"SOAP → Objetivo → Antropometria, sinais vitais e glicemia capilar → Peso e altura","codes":[{"system":"SIGTAP","value":"01.01.04.002-4","label":"Avaliação antropométrica"},{"system":"SIGTAP","value":"01.01.04.008-3"},{"system":"SIGTAP","value":"01.01.04.007-5"}],"cautions":["Peso e altura devem ter a mesma data; o PEC pode inserir automaticamente os códigos SIGTAP ao usar os campos próprios."],"conditionals":[],"source":"https://sisaps.saude.gov.br/sistemas/esusaps/docs/guias-preenchimento%20Atual/equipeaps/#cuidado-da-pessoa-com-diabetes","verification":"cross_checked_methodology_and_pec_guide","reviewed_on":"2026-11-02","methodology_source":"https://www.gov.br/saude/pt-br/composicao/saps/publicacoes/fichas-tecnicas/equipe-de-atencao-primaria-e-saude-da-familia/nota-metodologica-c4-cuidado-da-pessoa-com-diabetes/view","methodology_section":"Seção 3, item 16; Seção 4, quadro do componente C"},{"id":"C4-D","title":"Visita domiciliar","goal":"≥2 visitas separadas por ≥30 dias","window":"últimos 12 meses","actor":"ACS/TACS","pec_location":"e-SUS Território → Visita ao Cidadão → marcar como realizada e preencher “Motivo da visita”","codes":[],"cautions":["A nota metodológica dispensa este componente como condicionante de pontuação para eAP tipo 76. Confirme o tipo da equipe; não presumir essa condição na unidade.","A nota considera o registro de Visita ao Cidadão realizado por ACS/TACS, com indicação de visita realizada e preenchimento do motivo; confira a sincronização no fluxo local."],"conditionals":[],"source":"https://sisaps.saude.gov.br/sistemas/esusaps/docs/guias-preenchimento%20Atual/equipeaps/#cuidado-da-pessoa-com-diabetes","verification":"cross_checked_methodology_and_pec_guide","reviewed_on":"2026-11-02","methodology_source":"https://www.gov.br/saude/pt-br/composicao/saps/publicacoes/fichas-tecnicas/equipe-de-atencao-primaria-e-saude-da-familia/nota-metodologica-c4-cuidado-da-pessoa-com-diabetes/view","methodology_section":"Seção 3, item 16; Seção 4, quadro do componente D"},{"id":"C4-E","title":"Solicitação OU avaliação de HbA1c","goal":"≥1 registro de solicitação ou avaliação","window":"últimos 12 meses","actor":"profissional autorizado","pec_location":"SOAP → Plano → Solicitação de exames OU SOAP → Objetivo → Resultados de exames","codes":[{"system":"SIGTAP","value":"02.02.01.050-3"},{"system":"ABEX","value":"ABEX008","label":"Hemoglobina glicosilada"}],"cautions":["Solicitação: preencher justificativa; avaliação: resultado e data do exame; não presumir que exame foi realizado."],"conditionals":[],"source":"https://sisaps.saude.gov.br/sistemas/esusaps/docs/guias-preenchimento%20Atual/equipeaps/#cuidado-da-pessoa-com-diabetes","verification":"cross_checked_methodology_and_pec_guide","reviewed_on":"2026-11-02","methodology_source":"https://www.gov.br/saude/pt-br/composicao/saps/publicacoes/fichas-tecnicas/equipe-de-atencao-primaria-e-saude-da-familia/nota-metodologica-c4-cuidado-da-pessoa-com-diabetes/view","methodology_section":"Seção 3, item 16; Seção 4, quadro do componente E"},{"id":"C4-F","title":"Exame dos pés","goal":"≥1 avaliação","window":"últimos 12 meses","actor":"profissional habilitado","pec_location":"SOAP → Objetivo → descrição clínica; SOAP → Plano → Intervenções/procedimentos realizados","codes":[{"system":"SIGTAP","value":"03.01.04.009-5"}],"cautions":["O código não substitui o exame clínico efetivamente realizado e documentado."],"conditionals":[],"source":"https://sisaps.saude.gov.br/sistemas/esusaps/docs/guias-preenchimento%20Atual/equipeaps/#cuidado-da-pessoa-com-diabetes","verification":"cross_checked_methodology_and_pec_guide","reviewed_on":"2026-11-02","methodology_source":"https://www.gov.br/saude/pt-br/composicao/saps/publicacoes/fichas-tecnicas/equipe-de-atencao-primaria-e-saude-da-familia/nota-metodologica-c4-cuidado-da-pessoa-com-diabetes/view","methodology_section":"Seção 3, item 16; Seção 4, quadro do componente F"}]},{"id":"prenatal","title":"Gestante e puerpério","indicator":"C3","status":"criteria_cross_checked_2026_11_02","codes":{"ciap2":["W03","W78","W79","W81","W84","W85"],"cid10_examples":["Z34","Z35","O10","O24"]},"rules":[{"id":"C3-A","title":"Início oportuno do pré-natal","goal":"Primeira consulta até 12ª semana","window":"por gestação","actor":"médico ou enfermeiro","pec_location":"SOAP → Objetivo → DUM estruturada; SOAP → Avaliação → código gestacional e LPC","codes":[],"cautions":["Idade gestacional deve ser calculada com informação clínica fidedigna.","Há lista mais ampla de códigos oficiais; exemplos fornecidos não são lista exaustiva."],"conditionals":[],"source":"https://sisaps.saude.gov.br/sistemas/esusaps/docs/guias-preenchimento%20Atual/equipeaps/#cuidado-da-gestante-e-pu%C3%A9rpera","verification":"cross_checked_methodology_and_pec_guide","phase":"gestacao","reviewed_on":"2026-11-02","methodology_source":"https://www.gov.br/saude/pt-br/composicao/saps/publicacoes/fichas-tecnicas/equipe-de-atencao-primaria-e-saude-da-familia/nota-metodologica-c3-cuidado-na-gestacao-e-puerperio/view","methodology_section":"Seção 3, item 16; Seção 4, quadro do componente A"},{"id":"C3-B","title":"Número de consultas","goal":"≥7 consultas","window":"ao longo da gestação","actor":"médico ou enfermeiro","pec_location":"SOAP → campos estruturados do pré-natal; em subsequentes: Objetivo → Habilitar campos de pré-natal","codes":[],"cautions":["Não registrar consultas não realizadas."],"conditionals":[],"source":"https://sisaps.saude.gov.br/sistemas/esusaps/docs/guias-preenchimento%20Atual/equipeaps/#cuidado-da-gestante-e-pu%C3%A9rpera","verification":"cross_checked_methodology_and_pec_guide","phase":"gestacao","reviewed_on":"2026-11-02","methodology_source":"https://www.gov.br/saude/pt-br/composicao/saps/publicacoes/fichas-tecnicas/equipe-de-atencao-primaria-e-saude-da-familia/nota-metodologica-c3-cuidado-na-gestacao-e-puerperio/view","methodology_section":"Seção 3, item 16; Seção 4, quadro do componente B"},{"id":"C3-C","title":"Pressão arterial","goal":"≥7 aferições documentadas","window":"durante a gestação","actor":"profissional habilitado","pec_location":"SOAP → Objetivo → Antropometria, sinais vitais e glicemia capilar → Pressão arterial (mmHg)","codes":[{"system":"SIGTAP","value":"03.01.10.003-9"}],"cautions":[],"conditionals":[],"source":"https://sisaps.saude.gov.br/sistemas/esusaps/docs/guias-preenchimento%20Atual/equipeaps/#cuidado-da-gestante-e-pu%C3%A9rpera","verification":"cross_checked_methodology_and_pec_guide","phase":"gestacao","reviewed_on":"2026-11-02","methodology_source":"https://www.gov.br/saude/pt-br/composicao/saps/publicacoes/fichas-tecnicas/equipe-de-atencao-primaria-e-saude-da-familia/nota-metodologica-c3-cuidado-na-gestacao-e-puerperio/view","methodology_section":"Seção 3, item 16; Seção 4, quadro do componente C"},{"id":"C3-D","title":"Peso e altura","goal":"≥7 registros simultâneos","window":"durante a gestação","actor":"profissional habilitado","pec_location":"SOAP → Objetivo → Antropometria, sinais vitais e glicemia capilar → Peso e altura","codes":[{"system":"SIGTAP","value":"01.01.04.002-4","label":"Avaliação antropométrica"}],"cautions":["Dados aferidos no mesmo dia."],"conditionals":[],"source":"https://sisaps.saude.gov.br/sistemas/esusaps/docs/guias-preenchimento%20Atual/equipeaps/#cuidado-da-gestante-e-pu%C3%A9rpera","verification":"cross_checked_methodology_and_pec_guide","phase":"gestacao","reviewed_on":"2026-11-02","methodology_source":"https://www.gov.br/saude/pt-br/composicao/saps/publicacoes/fichas-tecnicas/equipe-de-atencao-primaria-e-saude-da-familia/nota-metodologica-c3-cuidado-na-gestacao-e-puerperio/view","methodology_section":"Seção 3, item 16; Seção 4, quadro do componente D"},{"id":"C3-E","title":"Visitas ACS no pré-natal","goal":"≥3 visitas após a primeira consulta","window":"gestação","actor":"ACS/TACS","pec_location":"e-SUS Território → Visita ao Cidadão → marcar como realizada e preencher “Motivo da visita”","codes":[],"cautions":["Para eAP tipo 76, a nota C3 prevê pontuação integral para este componente; confirmar o tipo da equipe.","A nota considera o registro de Visita ao Cidadão realizado por ACS/TACS, com indicação de visita realizada e preenchimento do motivo; confira a sincronização no fluxo local."],"conditionals":[],"source":"https://sisaps.saude.gov.br/sistemas/esusaps/docs/guias-preenchimento%20Atual/equipeaps/#cuidado-da-gestante-e-pu%C3%A9rpera","verification":"cross_checked_methodology_and_pec_guide","phase":"gestacao","reviewed_on":"2026-11-02","methodology_source":"https://www.gov.br/saude/pt-br/composicao/saps/publicacoes/fichas-tecnicas/equipe-de-atencao-primaria-e-saude-da-familia/nota-metodologica-c3-cuidado-na-gestacao-e-puerperio/view","methodology_section":"Seção 3, item 16; Seção 4, quadro do componente E"},{"id":"C3-F","title":"Registro da dTpa","goal":"Registro a partir da 20ª semana","window":"cada gestação","actor":"profissional habilitado","pec_location":"PEC → Vacinação → Aplicar ou Transcrição de caderneta","codes":[],"cautions":["Registro fiel à vacina administrada ou comprovada."],"conditionals":[],"source":"https://sisaps.saude.gov.br/sistemas/esusaps/docs/guias-preenchimento%20Atual/equipeaps/#cuidado-da-gestante-e-pu%C3%A9rpera","verification":"cross_checked_methodology_and_pec_guide","phase":"gestacao","reviewed_on":"2026-11-02","methodology_source":"https://www.gov.br/saude/pt-br/composicao/saps/publicacoes/fichas-tecnicas/equipe-de-atencao-primaria-e-saude-da-familia/nota-metodologica-c3-cuidado-na-gestacao-e-puerperio/view","methodology_section":"Seção 3, item 16; Seção 4, quadro do componente F"},{"id":"C3-G","title":"Testes ou exames avaliados no primeiro trimestre","goal":"Registro de sífilis, HIV e hepatites B e C","window":"1º trimestre de cada gestação","actor":"profissionais habilitados conforme CBO da nota metodológica","pec_location":"SOAP → Objetivo → Resultados de exames → resultado e data de realização; testes rápidos realizados: SOAP → Plano → Intervenções/procedimentos clínicos realizados, com o código correspondente","codes":[{"system":"SIGTAP","value":"02.14.01.027-9","label":"Teste rápido anti-HIV em gestante"},{"system":"SIGTAP","value":"02.14.01.008-2","label":"Teste rápido para sífilis na gestante ou pai/parceiro"},{"system":"SIGTAP","value":"02.14.01.023-6","label":"Teste rápido HBsAg em gestante"},{"system":"SIGTAP","value":"02.14.01.030-9","label":"Teste rápido anti-HCV em gestante"}],"cautions":["Solicitar um exame, sem registro do teste realizado ou exame avaliado, não comprova os componentes G/H.","O componente G exige o conjunto sífilis, HIV, hepatite B e hepatite C no 1º trimestre; o H exige sífilis e HIV no 3º trimestre.","Selecione o código que corresponda ao teste efetivamente realizado; a nota contém outras alternativas."],"conditionals":[],"phase":"gestacao","verification":"cross_checked_methodology_and_pec_guide","reviewed_on":"2026-11-02","methodology_source":"https://www.gov.br/saude/pt-br/composicao/saps/publicacoes/fichas-tecnicas/equipe-de-atencao-primaria-e-saude-da-familia/nota-metodologica-c3-cuidado-na-gestacao-e-puerperio/view","methodology_section":"Seção 3, item 16; Seção 4, quadro do componente G","source":"https://sisaps.saude.gov.br/sistemas/esusaps/docs/guias-preenchimento%20Atual/equipeaps/#cuidado-da-gestante-e-pu%C3%A9rpera"},{"id":"C3-H","title":"Testes ou exames avaliados no terceiro trimestre","goal":"Registro de sífilis e HIV","window":"3º trimestre de cada gestação","actor":"profissionais habilitados conforme CBO da nota metodológica","pec_location":"SOAP → Objetivo → Resultados de exames → resultado e data de realização; testes rápidos realizados: SOAP → Plano → Intervenções/procedimentos clínicos realizados, com o código correspondente","codes":[{"system":"SIGTAP","value":"02.14.01.027-9","label":"Teste rápido anti-HIV em gestante"},{"system":"SIGTAP","value":"02.14.01.008-2","label":"Teste rápido para sífilis na gestante ou pai/parceiro"}],"cautions":["Solicitar um exame, sem registro do teste realizado ou exame avaliado, não comprova os componentes G/H.","O componente G exige o conjunto sífilis, HIV, hepatite B e hepatite C no 1º trimestre; o H exige sífilis e HIV no 3º trimestre.","Selecione o código que corresponda ao teste efetivamente realizado; a nota contém outras alternativas."],"conditionals":[],"phase":"gestacao","verification":"cross_checked_methodology_and_pec_guide","reviewed_on":"2026-11-02","methodology_source":"https://www.gov.br/saude/pt-br/composicao/saps/publicacoes/fichas-tecnicas/equipe-de-atencao-primaria-e-saude-da-familia/nota-metodologica-c3-cuidado-na-gestacao-e-puerperio/view","methodology_section":"Seção 3, item 16; Seção 4, quadro do componente H","source":"https://sisaps.saude.gov.br/sistemas/esusaps/docs/guias-preenchimento%20Atual/equipeaps/#cuidado-da-gestante-e-pu%C3%A9rpera"},{"id":"C3-I","title":"Consulta puerperal","goal":"≥1 consulta presencial ou remota","window":"durante o puerpério (42 dias após o término da gestação)","actor":"médico ou enfermeiro","pec_location":"SOAP → Avaliação → condição correspondente ao puerpério; conferir data de desfecho da gestação","codes":[],"cautions":["A nota prioriza a data de desfecho da gestação. Na ausência dela, o sistema usa 294 dias a partir da DUM para o término e mais 42 dias para o puerpério.","O código escolhido deve corresponder à situação clínica; não inferir a data do parto nem criar registro retroativo fictício."],"conditionals":[],"phase":"puerperio","verification":"cross_checked_methodology_and_pec_guide","reviewed_on":"2026-11-02","methodology_source":"https://www.gov.br/saude/pt-br/composicao/saps/publicacoes/fichas-tecnicas/equipe-de-atencao-primaria-e-saude-da-familia/nota-metodologica-c3-cuidado-na-gestacao-e-puerperio/view","methodology_section":"Seção 3, item 16; Seção 4, quadro do componente I","source":"https://sisaps.saude.gov.br/sistemas/esusaps/docs/guias-preenchimento%20Atual/equipeaps/#cuidado-da-gestante-e-pu%C3%A9rpera"},{"id":"C3-J","title":"Visita do ACS no puerpério","goal":"≥1 visita domiciliar realizada por ACS/TACS","window":"durante o puerpério","actor":"ACS/TACS","pec_location":"e-SUS Território → Visita ao Cidadão → marcar como realizada, preencher “Motivo da visita” e registrar desfecho","codes":[],"cautions":["O registro é do profissional que realizou a visita.","A nota C3 prevê pontuação integral para E/J em eAP tipo 76; não presumir o tipo da equipe da unidade.","A nota considera o registro de Visita ao Cidadão realizado por ACS/TACS, com indicação de visita realizada e preenchimento do motivo; confira a sincronização no fluxo local."],"conditionals":[],"phase":"puerperio","verification":"cross_checked_methodology_and_pec_guide","reviewed_on":"2026-11-02","methodology_source":"https://www.gov.br/saude/pt-br/composicao/saps/publicacoes/fichas-tecnicas/equipe-de-atencao-primaria-e-saude-da-familia/nota-metodologica-c3-cuidado-na-gestacao-e-puerperio/view","methodology_section":"Seção 3, item 16; Seção 4, quadro do componente J","source":"https://sisaps.saude.gov.br/sistemas/esusaps/docs/guias-preenchimento%20Atual/equipeaps/#cuidado-da-gestante-e-pu%C3%A9rpera"},{"id":"C3-K","title":"Saúde bucal na gestação","goal":"≥1 atividade em saúde bucal","window":"durante a gestação","actor":"cirurgião-dentista ou técnico em saúde bucal","pec_location":"Atendimento Odontológico Individual → condição de gestação identificada na LPC e registro odontológico","codes":[],"cautions":["O registro deve ser feito pelo profissional responsável pela ação de saúde bucal.","A nota admite outros modelos de informação especificados no quadro 8; a existência de encaminhamento isolado não comprova atividade realizada."],"conditionals":[],"phase":"gestacao","verification":"cross_checked_methodology_and_pec_guide","reviewed_on":"2026-11-02","methodology_source":"https://www.gov.br/saude/pt-br/composicao/saps/publicacoes/fichas-tecnicas/equipe-de-atencao-primaria-e-saude-da-familia/nota-metodologica-c3-cuidado-na-gestacao-e-puerperio/view","methodology_section":"Seção 3, item 16; Seção 4, quadro do componente K","source":"https://sisaps.saude.gov.br/sistemas/esusaps/docs/guias-preenchimento%20Atual/equipeaps/#cuidado-da-gestante-e-pu%C3%A9rpera"}]},{"id":"mulher","title":"Saúde da mulher","indicator":"C7","status":"criteria_cross_checked_2026_11_02","rules":[{"id":"C7-A","title":"Rastreamento de colo do útero","goal":"≥1 exame de rastreamento coletado, solicitado ou avaliado","window":"36 meses (citopatológico) / 60 meses (HPV molecular específico)","actor":"profissional habilitado","pec_location":"SOAP → Plano → Solicitação de exames/procedimentos OU Objetivo → Resultados de exames","codes":[{"system":"SIGTAP","value":"02.01.02.003-3","label":"Coleta de citopatológico de colo uterino"},{"system":"SIGTAP","value":"02.03.01.008-6","label":"Exame citopatológico cérvico-vaginal/microflora — rastreamento"},{"system":"SIGTAP","value":"02.03.01.001-9","label":"Exame citopatológico cérvico-vaginal/microflora"},{"system":"SIGTAP","value":"02.01.02.007-6","label":"Coleta de material do colo do útero para exame molecular de HPV"},{"system":"SIGTAP","value":"02.01.02.008-4","label":"Entrega de material de autocoleta para exame molecular de HPV"},{"system":"SIGTAP","value":"02.02.10.025-1","label":"Exame molecular de detecção de HPV — janela específica de 60 meses"}],"cautions":["Critério da ficha técnica 2026: faixa de 25 a 64 anos para o componente.","A janela de 60 meses é específica do SIGTAP 02.02.10.025-1, considerado a partir da competência janeiro/2026; não aplicar 60 meses a todo teste ou coleta para HPV.","A elegibilidade do registro, a modalidade e a habilitação profissional devem ser conferidas na nota metodológica vigente; códigos desta lista não são instrução para solicitar exame."],"conditionals":[],"source":"https://sisaps.saude.gov.br/sistemas/esusaps/docs/guias-preenchimento%20Atual/equipeaps/#cuidado-da-mulher-na-preven%C3%A7%C3%A3o-do-c%C3%A2ncer","verification":"cross_checked_methodology_and_pec_guide","reviewed_on":"2026-11-02","methodology_source":"https://www.gov.br/saude/pt-br/composicao/saps/publicacoes/fichas-tecnicas/equipe-de-atencao-primaria-e-saude-da-familia/nota-metodologica-c7-cuidado-da-mulher-na-prevencao-do-cancer/view","methodology_section":"Seção 3, item 16; Seção 4, quadro do componente A"},{"id":"C7-B","title":"Vacinação HPV","goal":"≥1 dose registrada","window":"sexo feminino, 9 a 14 anos, conforme população do componente C7-B","actor":"profissional habilitado","pec_location":"PEC → Vacinação → Aplicar/Transcrição de caderneta","codes":[],"cautions":["A elegibilidade clínica e o calendário vacinal vigente não se reduzem ao cálculo do indicador."],"conditionals":[],"source":"https://sisaps.saude.gov.br/sistemas/esusaps/docs/guias-preenchimento%20Atual/equipeaps/#cuidado-da-mulher-na-preven%C3%A7%C3%A3o-do-c%C3%A2ncer","verification":"cross_checked_methodology_and_pec_guide","reviewed_on":"2026-11-02","methodology_source":"https://www.gov.br/saude/pt-br/composicao/saps/publicacoes/fichas-tecnicas/equipe-de-atencao-primaria-e-saude-da-familia/nota-metodologica-c7-cuidado-da-mulher-na-prevencao-do-cancer/view","methodology_section":"Seção 3, item 16; Seção 4, quadro do componente B"},{"id":"C7-C","title":"Saúde sexual/reprodutiva","goal":"≥1 atendimento","window":"últimos 12 meses; componente 14-69 anos","actor":"médico ou enfermeiro","pec_location":"SOAP → Avaliação → CID/CIAP/ABP apropriado","codes":[],"cautions":["Diversos códigos aceitos; não selecionar automaticamente diagnóstico com base na idade."],"conditionals":[],"source":"https://sisaps.saude.gov.br/sistemas/esusaps/docs/guias-preenchimento%20Atual/equipeaps/#cuidado-da-mulher-na-preven%C3%A7%C3%A3o-do-c%C3%A2ncer","verification":"cross_checked_methodology_and_pec_guide","reviewed_on":"2026-11-02","methodology_source":"https://www.gov.br/saude/pt-br/composicao/saps/publicacoes/fichas-tecnicas/equipe-de-atencao-primaria-e-saude-da-familia/nota-metodologica-c7-cuidado-da-mulher-na-prevencao-do-cancer/view","methodology_section":"Seção 3, item 16; Seção 4, quadro do componente C"},{"id":"C7-D","title":"Rastreamento de mama","goal":"≥1 exame solicitado ou avaliado","window":"últimos 24 meses; componente 50-69 anos","actor":"médico ou enfermeiro","pec_location":"SOAP → Plano → Solicitação de exames/procedimentos OU SOAP → Objetivo → Resultados de exames","codes":[{"system":"SIGTAP","value":"02.04.03.003-0"},{"system":"SIGTAP","value":"02.04.03.018-8"}],"cautions":["Critérios de financiamento não substituem diretrizes clínicas individualizadas.","A faixa de 50 a 69 anos aqui é a população do componente C7-D na nota consultada, não uma diretriz clínica universal de rastreamento."],"conditionals":[],"source":"https://sisaps.saude.gov.br/sistemas/esusaps/docs/guias-preenchimento%20Atual/equipeaps/#cuidado-da-mulher-na-preven%C3%A7%C3%A3o-do-c%C3%A2ncer","verification":"cross_checked_methodology_and_pec_guide","reviewed_on":"2026-11-02","methodology_source":"https://www.gov.br/saude/pt-br/composicao/saps/publicacoes/fichas-tecnicas/equipe-de-atencao-primaria-e-saude-da-familia/nota-metodologica-c7-cuidado-da-mulher-na-prevencao-do-cancer/view","methodology_section":"Seção 3, item 16; Seção 4, quadro do componente D"}]},{"id":"mental","title":"Saúde mental","indicator":null,"status":"awaiting_specific_clinical_scope_and_source_validation","rules":[],"warnings":["Não foi identificado indicador próprio de saúde mental entre os componentes C1-C7 da eSF/eAP no conjunto de fichas consultado.","Não inventar código padrão ou checklist para todas as condições psiquiátricas.","Módulo deve ser subdividido por condição, tipo de consulta e documentação clinicamente necessária antes de ativar."]}],"cross_cutting":[{"id":"C1-AGENDA","title":"Agendada vs espontânea","definition":"demanda programada depende de agendamento prévio no Módulo Agenda, inserção pela agenda e tipo de atendimento adequado na finalização","caution":"O guia federal consultado não estabelece prazo geral obrigatório de três dias de antecedência; não codificar prazo local como regra federal."},{"id":"MULTICOND","title":"Multimorbidade","definition":"um caso pode ativar regras de mais de um módulo, sem duplicar uma única aferição/registro clínico"},{"id":"VERSION","title":"Versões PEC","definition":"inclusão de condição na LPC pode variar conforme versão, exemplo marco 5.4.5"},{"id":"EVIDENCE","title":"Dados desconhecidos","definition":"não exibir concluído sem evidência; usar status não verificado; na versão offline sempre é conferência manual"},{"id":"NOT_CLINICAL","title":"Checklist de indicador != conduta clínica","definition":"não emitir diagnóstico ou prescrição automaticamente, nem sugerir registrar ações não realizadas"}],"acceptance_scenarios":[{"scenario":"HAS ativa, PA já medida e peso+altura já aferidos no mesmo dia","expected":"exibir itens e caminhos; permitir marcar verificado; não exigir repetir procedimentos sem necessidade clínica"},{"scenario":"Pessoa com HAS e DM","expected":"mostrar regras dos dois módulos sem duplicar orientação de PA ou antropometria; diferentes componentes do C4 e C5 permanecem distintos"},{"scenario":"Gestante com hipertensão","expected":"ativar contexto C3 e C5 apenas se hipertensão de fato diagnosticada; exigir codificação clínica apropriada; não usar I10 por padrão"},{"scenario":"PEC anterior à 5.4.5","expected":"mostrar passo manual de inclusão na lista de problemas"},{"scenario":"PEC 5.4.5 ou superior","expected":"mostrar que a opção de inclusão pode ser habilitada automaticamente; ainda conferir condição ativa"},{"scenario":"PA registrada apenas em texto livre","expected":"alertar que o caminho estruturado é prioritário e que copiar SIGTAP não equivale a registrar valor aferido"},{"scenario":"Duas visitas ACS com intervalo menor que 30 dias","expected":"não declarar cumprido o componente de visitas do C5"},{"scenario":"Sem acesso aos registros históricos do PEC","expected":"exibir status não verificável pelo app, não uma pontuação presumida"},{"scenario":"Paciente sem HAS confirmada","expected":"não auto selecionar CID I10/CIAP K86"},{"scenario":"Saúde mental sem escopo especificado","expected":"mostrar card desabilitado ou rascunho; não inventar regra C1-C7"}],"reviewed_on":"2026-11-02","source_review":{"date":"2026-11-02","method":"Cruzamento documental das notas metodológicas C3/C4/C5/C7 (versões publicadas no portal oficial) e guia e-SUS APS 2026. Nota Técnica 8/2026 consultada para distinguir registro de apuração.","not_local_pec_validation":true,"not_official_calculator":true},"pec_manual_review":{"version":"5.6","date":"2026-11-12","status":"revisao_documental_sem_validacao_local","sources":["https://sisaps.saude.gov.br/sistemas/esusaps/blog/versao-5-6/","https://sisaps.saude.gov.br/sistemas/esusaps/docs/manual/PEC/PEC_10_acompanhamento_condicoes_saude/","https://sisaps.saude.gov.br/sistemas/esusaps/docs/guias-preenchimento%20Atual/equipeaps/"],"limitations":["A revisão documental não valida rótulos, permissões, fluxos ou configuração da instalação municipal.","As seleções do aplicativo não confirmam diagnóstico, elegibilidade, histórico, indicação clínica, execução ou processamento no Siaps.","O rascunho SOAP contém campos em branco; lembretes do checklist não são evidência de execução e devem ser removidos do registro clínico após conferência."]}}
+;
+/* Consulta de referência; nenhuma escrita no PEC, persistência ou apuração. */
+(() => {
+"use strict";
+const root=document.getElementById("aps");
+const $=id=>root.querySelector("#"+id);
+const data=window.ZERA_APS_DATA;
+if(!Array.isArray(data?.cards)){ $("aps-empty").textContent="Base indisponível."; return; }
+  const actions = {
+    "C5-A": [
+      "consulta",
+      "Consulta e condição registrada",
+      "Localize a consulta e confira a condição na Avaliação e na lista de problemas.",
+      "medical",
+    ],
+    "C4-A": [
+      "consulta",
+      "Consulta e condição registrada",
+      "Localize a consulta e confira a condição na Avaliação e na lista de problemas.",
+      "medical",
+    ],
+    "C5-B": [
+      "pa",
+      "Pressão arterial",
+      "Confira o valor registrado no campo de pressão arterial do PEC.",
+      "medical",
+    ],
+    "C4-B": [
+      "pa",
+      "Pressão arterial",
+      "Confira o valor registrado no campo de pressão arterial do PEC.",
+      "medical",
+    ],
+    "C5-C": [
+      "peso-altura",
+      "Peso e altura",
+      "Confira se peso e altura estão nos campos próprios e na mesma data.",
+      "medical",
+    ],
+    "C4-C": [
+      "peso-altura",
+      "Peso e altura",
+      "Confira se peso e altura estão nos campos próprios e na mesma data.",
+      "medical",
+    ],
+    "C5-D": [
+      "visitas",
+      "Visitas domiciliares com o ACS",
+      "Confira com a equipe as datas e os registros das visitas no e-SUS Território.",
+      "team",
+    ],
+    "C4-D": [
+      "visitas",
+      "Visitas domiciliares com o ACS",
+      "Confira com a equipe as datas e os registros das visitas no e-SUS Território.",
+      "team",
+    ],
+    "C4-E": [
+      "hba1c",
+      "Registro da HbA1c",
+      "Diferencie a solicitação do exame da avaliação de um resultado existente.",
+      "medical",
+    ],
+    "C4-F": [
+      "pes",
+      "Registro do exame dos pés",
+      "Se o exame foi realizado, confira a descrição e o procedimento correspondente.",
+      "medical",
+    ],
+    "C3-A": [
+      "inicio-prenatal",
+      "Início do pré-natal",
+      "Confira a DUM estruturada, a consulta inicial e o registro da gestação.",
+      "medical",
+    ],
+    "C3-B": [
+      "consultas-prenatal",
+      "Consultas de pré-natal",
+      "Confira as consultas no histórico e os campos estruturados de pré-natal.",
+      "medical",
+    ],
+    "C3-C": [
+      "pa-prenatal",
+      "Pressão arterial no pré-natal",
+      "Localize as aferições registradas durante a gestação.",
+      "medical",
+    ],
+    "C3-D": [
+      "peso-prenatal",
+      "Peso e altura no pré-natal",
+      "Confira os pares de registros na mesma data durante a gestação.",
+      "medical",
+    ],
+    "C3-E": [
+      "visitas-prenatal",
+      "Visitas do ACS no pré-natal",
+      "Confira as visitas com a equipe, considerando a fase da gestação.",
+      "team",
+    ],
+    "C3-F": [
+      "dtpa",
+      "Registro da dTpa",
+      "Confira a aplicação ou a transcrição de vacinação comprovada.",
+      "team",
+    ],
+    "C3-G": [
+      "testes-primeiro",
+      "Testes do primeiro trimestre",
+      "Confira os registros de sífilis, HIV e hepatites B e C no primeiro trimestre.",
+      "medical",
+    ],
+    "C3-H": [
+      "testes-terceiro",
+      "Testes do terceiro trimestre",
+      "Confira os registros de sífilis e HIV no terceiro trimestre.",
+      "medical",
+    ],
+    "C3-I": [
+      "consulta-puerperio",
+      "Consulta puerperal",
+      "Confira a consulta no puerpério e a data de desfecho da gestação no PEC.",
+      "medical",
+    ],
+    "C3-J": [
+      "visita-puerperio",
+      "Visita do ACS no puerpério",
+      "Confira com o ACS o registro da visita puerperal no e-SUS Território.",
+      "team",
+    ],
+    "C3-K": [
+      "bucal-gestacao",
+      "Saúde bucal na gestação",
+      "Confira com a odontologia o atendimento realizado durante a gestação.",
+      "team",
+    ],
+    "C7-A": [
+      "colo",
+      "Registro do rastreamento do colo",
+      "Confira modalidade, faixa etária e histórico antes de interpretar o componente.",
+      "medical",
+    ],
+    "C7-B": [
+      "hpv",
+      "Registro da vacinação HPV",
+      "Confira com a vacinação o registro e a elegibilidade do componente.",
+      "team",
+    ],
+    "C7-C": [
+      "sexual",
+      "Atendimento de saúde sexual e reprodutiva",
+      "Confira se o código da Avaliação corresponde ao atendimento realizado.",
+      "medical",
+    ],
+    "C7-D": [
+      "mama",
+      "Registro do rastreamento de mama",
+      "Diferencie solicitação e avaliação do exame e confira elegibilidade e histórico.",
+      "medical",
+    ],
+  };
+
+
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm=v=>String(v??"").toLocaleLowerCase("pt-BR").normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+const unique=a=>[...new Set(a)];
+const safeUrl=v=>{try{const u=new URL(v);return u.protocol==="https:"&&u.hostname.endsWith(".gov.br")?u.href:"";}catch{return "";}};
+const sources=(rule)=>[["Guia PEC",rule.source],["Nota metodológica",rule.methodology_source]].filter(([,v])=>safeUrl(v));
+const checks=[...root.querySelectorAll(".conditions input")];
+const reviewed=new Set(); let active="",visibleGroups=[];
+const phaseOf=(card,rule)=>card.id==="prenatal"?rule.phase:card.id;
+const selected=()=>checks.filter(c=>c.checked).map(c=>c.value);
+function ruleCodes(rule,card){
+ const list=[...(rule.codes||[])];
+ if(["C4-A","C5-A","C3-A"].includes(rule.id)){
+   for(const [key,values] of Object.entries(card.codes||{})) if(Array.isArray(values)) for(const value of values)
+     list.push({system:key==="ciap2"?"CIAP-2":key.startsWith("cid10")?"CID-10":key,value,label:"Referência diagnóstica; confirmar pertinência."});
+ }
+ return list;
+}
+const searchAliases = {
+  pa: "PA pressão arterial",
+  "peso-altura": "antropometria IMC peso altura",
+  hba1c: "hemoglobina glicada A1c HbA1c",
+  pes: "pé diabético pés monofilamento",
+  consulta: "LPC lista de problemas CID CIAP",
+};
+const compactCode = value => norm(value).replace(/[.\s-]/g, "");
+
+function matchGroups(groups, query) {
+  if (!query) return groups;
+  const compactQuery = compactCode(query);
+  const exact = groups.filter(group =>
+    group.variants.some(({rule}) => compactCode(rule.id) === compactQuery) ||
+    codesFor(group).some(code => compactCode(code.value) === compactQuery)
+  );
+  if (exact.length) return exact.map(g=>({...g,variants:g.variants.filter(({rule,card})=>
+    compactCode(rule.id)===compactQuery || ruleCodes(rule,card).some(c=>compactCode(c.value)===compactQuery))}));
+  const words = query.split(/\s+/);
+  return groups.filter(group => {
+    const fields = group.variants.flatMap(({rule, card}) => [
+      card.title, rule.title, rule.id, rule.goal, rule.window,
+      rule.pec_location, rule.actor, ...(rule.cautions || [])
+    ]);
+    const codes = codesFor(group).flatMap(code => [code.value, code.system, code.label]);
+    const searchable = norm([group.title, group.instruction, searchAliases[group.key], ...fields, ...codes].join(" "));
+    return words.every(word => searchable.includes(word));
+  });
+}
+function groupsFor(selection,query){
+ const map=new Map();
+ for(const card of data.cards){
+   if(String(card.status).startsWith("awaiting")) continue;
+   for(const rule of card.rules||[]){
+     if(String(rule.status).startsWith("awaiting")) continue;
+     if(selection.length&&!selection.includes(phaseOf(card,rule))) continue;
+     const [key,title,instruction,lane]=actions[rule.id]||[rule.id,rule.title,"Conferir critério e fonte.","medical"];
+     if(!map.has(key)) map.set(key,{key,title,instruction,lane,variants:[]});
+     map.get(key).variants.push({rule,card});
+   }
+ }
+ return matchGroups([...map.values()], query).sort((a,b)=>(a.lane==="team")-(b.lane==="team"));
+}
+function codesFor(g){const m=new Map();for(const {rule,card} of g.variants)for(const c of ruleCodes(rule,card))m.set(c.system+"|"+c.value,c);return [...m.values()];}
+function pathText(path){return path.replace(/^Atendimento individual\s*(?:\/|→)\s*/,"").replace(/^SOAP\s*→\s*/,"");}
+function row(g){
+ const paths=unique(g.variants.map(v=>pathText(v.rule.pec_location)));
+ const codes=codesFor(g);
+ const shown=codes.length>4?codes.slice(0,3):codes;
+ const copyButtons=shown.map(c=>'<button class="code-button" type="button" data-copy="'+esc(c.value)+'" aria-label="Copiar '+esc(c.system+" "+c.value)+'" title="'+esc(c.system+" "+(c.label||""))+'">'+esc(c.value)+'</button>').join("");
+ return '<tr data-action="'+esc(g.key)+'"><td><button class="row-title" type="button" data-detail="'+esc(g.key)+'" aria-pressed="'+(active===g.key)+'">'+esc(g.title)+'</button><span class="meta">'+esc(g.variants.map(v=>v.rule.id).join(" / "))+'</span></td><td>'+g.variants.map(({rule})=>'<div class="criterion-short"><strong>'+esc(rule.window)+'</strong><span class="meta">'+esc(rule.goal)+'</span></div>').join("")+'</td><td>'+paths.map(p=>'<div class="criterion-short">'+esc(p)+'</div>').join("")+'</td><td>'+copyButtons+(codes.length>shown.length?'<button class="code-button" data-detail="'+esc(g.key)+'" type="button">+'+(codes.length-shown.length)+' códigos</button>':"")+g.variants.map(({rule})=>'<label class="check"><input type="checkbox" data-review="'+esc(rule.id)+'" '+(reviewed.has(rule.id)?"checked":"")+' aria-label="Conferir '+esc(rule.id)+'"> '+esc(rule.id)+' conferido</label>').join("")+'</td></tr>';
+}
+function showDetail(key,focus=false){
+ const g=visibleGroups.find(v=>v.key===key);
+ active=g?key:"";
+ root.querySelectorAll(".row-title").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.detail===active)));
+ $("close-detail").hidden=!g;
+ $("detail-title").textContent=g?g.title:"Detalhes";
+ $("detail-content").innerHTML=g?'<p>'+esc(g.instruction)+'</p>'+g.variants.map(({rule,card})=>'<section class="criterion"><h3>'+esc(rule.id+" · "+rule.title)+'</h3><p><strong>Critério:</strong> '+esc(rule.goal)+' · '+esc(rule.window)+'</p><p><strong>PEC:</strong> '+esc(rule.pec_location)+'</p><p><strong>Responsável:</strong> '+esc(rule.actor)+'</p>'+((rule.cautions||[]).length?'<ul>'+rule.cautions.map(c=>'<li>'+esc(c)+'</li>').join("")+'</ul>':"")+'<div class="code-list">'+ruleCodes(rule,card).map(c=>'<div><button class="code-button" data-copy="'+esc(c.value)+'" type="button" aria-label="Copiar '+esc(c.system+" "+c.value)+'">'+esc(c.value)+'</button> '+esc(c.system+" · "+(c.label||""))+'</div>').join("")+'</div>'+sources(rule).map(([label,url])=>'<a class="source" href="'+esc(safeUrl(url))+'" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">'+esc(label)+'</a>').join("")+'</section>').join(""):'<p class="note">Selecione um registro para consultar critérios, códigos, responsabilidades e fontes.</p>';
+ if(g&&focus&&matchMedia("(max-width:900px)").matches){$("detail").scrollIntoView({block:"nearest"});}
+}
+function render(){
+ const selection=selected(),query=norm($("aps-search").value.trim());
+ visibleGroups=selection.length||query?groupsFor(selection,query):[];
+ const has=visibleGroups.length>0;
+ $("aps-results").hidden=!has;$("aps-empty").hidden=has;
+ $("aps-empty").textContent=selection.length||query?"Nenhum registro encontrado.":"Selecione uma condição ou busque qualquer registro.";
+ $("count").textContent=has?visibleGroups.length+" registros":"";
+ $("copy-map").disabled=!has;
+ const medical=visibleGroups.filter(g=>g.lane!=="team"),team=visibleGroups.filter(g=>g.lane==="team");
+ $("aps-rows").innerHTML=medical.map(row).join("")+(team.length?'<tr class="group-separator"><th colspan="4" scope="rowgroup">Conferir com a equipe responsável</th></tr>'+team.map(row).join(""):"");
+ showDetail(active);
+}
+function reset(){
+ checks.forEach(c=>c.checked=false);reviewed.clear();active="";$("aps-search").value="";$("copy-status").textContent="";$("copy-fallback").hidden=true;$("copy-fallback").value="";render();if(!root.hidden)$("aps-search").focus();
+}
+function copyMap(){
+ return ["ROTEIRO DE CONFERÊNCIA — NÃO COLAR NO PRONTUÁRIO","Histórico não verificado. Conferir registro real e elegibilidade.",...visibleGroups.flatMap(g=>[g.title,...g.variants.map(({rule,card})=>rule.id+" | "+rule.goal+" | "+rule.window+" | "+rule.pec_location+" | Responsável: "+rule.actor+" | "+ruleCodes(rule,card).map(c=>c.system+" "+c.value).join("; "))])].join("\n");
+}
+async function copy(text){
+ $("copy-fallback").hidden=true;$("copy-fallback").value="";
+ try{await navigator.clipboard.writeText(text);$("copy-status").textContent="Copiado.";}
+ catch{$("copy-fallback").value=text;$("copy-fallback").hidden=false;$("copy-fallback").select();$("copy-status").textContent="Selecione e copie manualmente.";}
+}
+checks.forEach(c=>c.addEventListener("change",()=>{
+ if(c.checked&&["gestacao","puerperio"].includes(c.value)) checks.filter(other=>other!==c&&["gestacao","puerperio"].includes(other.value)).forEach(other=>other.checked=false);
+ render();
+}));
+$("aps-search").addEventListener("input",render);
+$("new-visit").addEventListener("click",reset);
+$("close-detail").addEventListener("click",()=>showDetail(""));
+$("copy-soap").addEventListener("click",()=>copy("S: \nO: \nA: \nP: "));
+$("copy-map").addEventListener("click",()=>copy(copyMap()));
+root.addEventListener("click",e=>{const b=e.target.closest("[data-copy],[data-detail]");if(!b)return;if(b.dataset.copy)copy(b.dataset.copy);else showDetail(b.dataset.detail,true);});
+$("aps-rows").addEventListener("change",e=>{const id=e.target.dataset.review;if(!id)return;if(e.target.checked)reviewed.add(id);else reviewed.delete(id);});
+document.addEventListener("keydown",e=>{if(root.hidden)return;if(e.key==="Escape"){showDetail("");}if(e.key==="/"&&!["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName)){e.preventDefault();if(!root.hidden)$("aps-search").focus();}});
+window.addEventListener("pageshow",e=>{if(e.persisted)reset();});
+$("base-date").textContent="Base documental de "+(data.reviewed_on||"data não informada")+" · Manual PEC "+(data.pec_manual_review?.version||"não informado")+" · Sem acesso ao histórico ou cálculo de pontuação. Valide a instalação local.";
+root.addEventListener("clear-session",reset);reset();
+})();
+
+;
+const planning=null
+;
+"use strict";
+// Contrato fechado para fatos simulados. Nenhuma decisão de conduta.
+var Flow;
+(function (Flow) {
+    Flow.transitions = {
+        start: ['receive'], receive: ['visit', 'order'], visit: ['order'],
+        order: ['send', 'schedule'], send: ['authorize', 'return'], return: ['fix'],
+        fix: ['resend'], resend: ['authorize', 'return'], authorize: ['schedule'],
+        schedule: ['attend', 'miss'], miss: ['schedule'], attend: ['perform'],
+        perform: ['report'], report: ['review'], review: ['communicate'],
+        communicate: ['plan'], plan: ['refer', 'close'], refer: ['close'],
+        close: ['reopen'], cancel: ['reopen']
+    };
+    Flow.reasons = {
+        close: 'concluded', cancel: 'withdrawn', reopen: 'recheck', undo: 'error'
+    };
+    function initial(caseId) {
+        if (typeof caseId !== 'string' || !/^[A-Z]{1,3}[0-9]{2,5}$/.test(caseId))
+            throw Error('Identificador inválido');
+        return Object.freeze({ caseId, history: Object.freeze([]), stage: 'start', version: 0, extra: false });
+    }
+    Flow.initial = initial;
+    function role(kind) {
+        if (['visit', 'order', 'review', 'plan', 'refer', 'close', 'cancel', 'reopen', 'add', 'resolve', 'undo'].includes(kind))
+            return 'medical';
+        if (['return', 'authorize'].includes(kind))
+            return 'regulation';
+        if (['perform', 'report', 'amend'].includes(kind))
+            return 'service';
+        return 'office';
+    }
+    Flow.role = role;
+    function allowed(s) {
+        const a = [...Flow.transitions[s.stage]];
+        if (s.stage === 'start')
+            return a;
+        if (s.version > 0)
+            a.push('amend');
+        if (s.stage === 'close' || s.stage === 'cancel')
+            return a;
+        if (!s.version && s.stage !== 'perform' && !s.extra)
+            a.push('cancel');
+        a.push(s.extra ? 'resolve' : 'add');
+        // Retificação de laudo tem ação própria. Desfazer nunca apaga laudo ou reabertura.
+        if (['visit', 'order', 'send', 'return', 'fix', 'resend', 'authorize', 'schedule', 'miss', 'attend', 'perform', 'review', 'communicate', 'plan', 'refer', 'add', 'resolve'].includes(s.history.at(-1).kind))
+            a.push('undo');
+        return a.filter(k => k !== 'close' || !s.extra);
+    }
+    Flow.allowed = allowed;
+    function make(s, kind, iso, reason) {
+        const seq = s.history.length + 1;
+        return { id: s.caseId + '-' + seq, caseId: s.caseId, schema: 1, seq, kind, role: role(kind),
+            occurredAt: iso, recordedAt: iso, reason, evidence: 'confirmed', source: 'simulation',
+            version: s.version + Number(kind === 'amend' || kind === 'report'), previous: s.history.at(-1)?.id ?? null };
+    }
+    Flow.make = make;
+    function validTime(t) {
+        return typeof t === 'string' && Number.isFinite(Date.parse(t)) && new Date(t).toISOString() === t && t.length === 24;
+    }
+    Flow.validTime = validTime;
+    function project(s, e) {
+        switch (e.kind) {
+            case 'amend': return { stage: 'report', extra: s.extra };
+            case 'reopen': return { stage: s.stage === 'cancel' ? s.prior.stage : 'report', extra: false };
+            case 'add':
+            case 'resolve': return { stage: s.stage, extra: e.kind === 'add' };
+            case 'undo': {
+                const before = s.prior;
+                return { stage: before.stage, extra: before.extra };
+            }
+            default: return { stage: e.kind, extra: s.extra };
+        }
+    }
+    function apply(s, e) {
+        if (!e || !allowed(s).includes(e.kind))
+            throw Error('Etapa incompatível com a pendência atual');
+        const ref = make(s, e.kind, e.occurredAt, Flow.reasons[e.kind]);
+        if (Object.keys(e).some(k => !Object.hasOwn(ref, k)) ||
+            Object.entries(ref).some(([key, v]) => key !== 'recordedAt' && e[key] !== v))
+            throw Error('Registro duplicado, incompleto ou incompatível');
+        const last = s.history.at(-1);
+        if (!validTime(e.occurredAt) || !validTime(e.recordedAt) || e.occurredAt > e.recordedAt ||
+            (last && (last.occurredAt > e.occurredAt || last.recordedAt > e.recordedAt)))
+            throw Error('Horários inválidos ou fora de ordem');
+        return Object.freeze({ caseId: s.caseId, version: e.version, ...project(s, e),
+            prior: Object.freeze({ stage: s.stage, extra: s.extra }), history: Object.freeze([...s.history, Object.freeze({ ...ref, recordedAt: e.recordedAt })]) });
+    }
+    Flow.apply = apply;
+    function replay(caseId, history) {
+        return history.reduce(apply, initial(caseId));
+    }
+    Flow.replay = replay;
+})(Flow || (Flow = {}));
+Object.assign(globalThis, { Flow });
+
+;
+"use strict";
+var Measures;
+(function (Measures) {
+    function shift(rows, start, end) {
+        const fail = (v) => ({ rate: v, wait: v, p90: v });
+        if (!rows)
+            return fail('ausente');
+        if (!Flow.validTime(start) || !Flow.validTime(end) || start >= end)
+            return fail('incalculável');
+        const waits = [];
+        let count = 0, missing = false, invalid = false;
+        for (const r of rows) {
+            const t = r.firstMedicalAssessmentAt;
+            if (t == null)
+                return fail('ausente');
+            if (!Flow.validTime(t))
+                return fail('incalculável');
+            if (t < start || t >= end)
+                continue;
+            count++;
+            if (r.arrivalAt == null)
+                missing = true;
+            else if (!Flow.validTime(r.arrivalAt) || r.arrivalAt > t)
+                invalid = true;
+            else
+                waits.push((Date.parse(t) - Date.parse(r.arrivalAt)) / 60000);
+        }
+        const rate = count * 3600000 / (Date.parse(end) - Date.parse(start));
+        const why = invalid ? 'incalculável' : missing ? 'ausente' : !count ? 'sem elegibilidade' : null;
+        waits.sort((a, b) => a - b);
+        return { rate, wait: why ?? (waits[Math.floor((count - 1) / 2)] + waits[Math.floor(count / 2)]) / 2,
+            p90: why ?? waits[Math.ceil(count * .9) - 1] };
+    }
+    Measures.shift = shift;
+    function active(s) {
+        const undone = new Set(s.history.filter(e => e.kind === 'undo').map(e => e.previous));
+        return s.history.filter(e => e.kind !== 'undo' && !undone.has(e.id));
+    }
+    Measures.active = active;
+    function snapshot(cases) {
+        if (new Set(cases.map(c => c.caseId)).size !== cases.length || cases.some(c => !c.history.length))
+            throw Error('Base inconsistente');
+        const events = cases.flatMap(active);
+        const count = (...k) => events.filter(e => k.includes(e.kind)).length;
+        const stages = (...k) => cases.filter(s => k.includes(s.stage)).length;
+        const missed = count('miss'), known = missed + count('attend');
+        return {
+            open: cases.length - stages('close', 'cancel'), reports: stages('report'),
+            contacts: stages('review'), referred: count('refer'), extra: cases.filter(c => c.extra).length,
+            pending: stages('order', 'send', 'return', 'fix', 'resend', 'authorize', 'schedule', 'miss', 'attend'),
+            missed, known, absence: known ? 100 * missed / known : 'sem elegibilidade',
+            cancelled: stages('cancel'), closed: stages('close')
+        };
+    }
+    Measures.snapshot = snapshot;
+})(Measures || (Measures = {}));
+Object.assign(globalThis, { Measures });
+
+;
+"use strict";
+const roles = { medical: 'Equipe médica', office: 'Secretaria', service: 'Serviço de exame', regulation: 'Regulação' };
+// Ação explícita, fato registrado e estado exibido na fila.
+const terms = {
+    receive: ['Criar caso', 'Encaminhamento recebido', 'Consulta pendente'],
+    visit: ['Registrar consulta', 'Consulta realizada', 'Aguardando pedido'],
+    order: ['Registrar solicitação', 'Solicitação registrada', 'Pedido registrado'],
+    send: ['Registrar envio à regulação', 'Enviado à regulação', 'Em regulação'],
+    return: ['Registrar devolução', 'Pedido devolvido', 'Pedido devolvido'],
+    fix: ['Registrar correção', 'Documentação corrigida', 'Reenvio pendente'],
+    resend: ['Registrar reenvio', 'Reenviado à regulação', 'Em regulação'],
+    authorize: ['Registrar autorização', 'Autorização registrada', 'A agendar'],
+    schedule: ['Registrar agendamento', 'Agendamento registrado', 'Agendado'],
+    miss: ['Registrar falta', 'Falta registrada', 'Falta registrada'],
+    attend: ['Registrar presença', 'Comparecimento registrado', 'Presença registrada'],
+    perform: ['Registrar realização', 'Procedimento realizado', 'Aguardando laudo'],
+    report: ['Registrar laudo', 'Laudo disponível', 'Revisão pendente'],
+    review: ['Registrar revisão', 'Revisão médica registrada', 'Comunicação pendente'],
+    communicate: ['Registrar comunicação', 'Paciente comunicado', 'Plano pendente'],
+    plan: ['Registrar plano', 'Plano de seguimento registrado', 'Plano registrado'],
+    refer: ['Registrar contrarreferência', 'Contrarreferência emitida', 'Contrarreferência emitida'],
+    close: ['Encerrar caso', 'Caso encerrado', 'Encerrado'],
+    cancel: ['Cancelar fluxo', 'Fluxo cancelado', 'Cancelado'],
+    reopen: ['Reabrir caso', 'Caso reaberto', ''],
+    amend: ['Registrar retificação', 'Laudo retificado', ''],
+    add: ['Adicionar encaminhamento', 'Encaminhamento adicional aberto', ''],
+    resolve: ['Resolver encaminhamento', 'Encaminhamento adicional resolvido', ''],
+    undo: ['Corrigir último registro', 'Registro anterior invalidado', '']
+};
+const prompts = {
+    receive: 'O encaminhamento para PAAF já indicada foi recebido.',
+    visit: 'A consulta aconteceu.', order: 'O profissional responsável já indicou e solicitou o exame.',
+    send: 'A solicitação foi enviada à regulação.', return: 'A regulação devolveu o pedido por pendência documental.',
+    fix: 'A pendência documental foi corrigida.', resend: 'O pedido corrigido foi reenviado.',
+    authorize: 'A autorização foi recebida.', schedule: 'O agendamento foi confirmado.',
+    miss: 'A ausência foi verificada. O caso permanecerá aberto.', attend: 'O comparecimento foi verificado.',
+    perform: 'O serviço confirmou a realização da PAAF.', report: 'O laudo está disponível para a equipe médica.',
+    review: 'O médico responsável revisou esta versão do laudo.',
+    communicate: 'O paciente recebeu a comunicação sobre esta versão do laudo.',
+    plan: 'O médico registrou o plano de seguimento.', refer: 'A contrarreferência foi emitida. O recebimento continua sem confirmação.',
+    close: 'Investigação concluída e seguimento definido. A continuidade na origem permanece sem comprovação.',
+    cancel: 'Desistência documentada e avaliada pelo responsável. O cancelamento ficará visível na fila.',
+    reopen: 'Reavaliação solicitada pelo responsável.', amend: 'Uma nova versão do laudo exige revisão e comunicação novamente.',
+    add: 'Um encaminhamento adicional está pendente e bloqueará o encerramento.',
+    resolve: 'O responsável verificou a resolução do encaminhamento adicional.',
+    undo: 'O último registro foi lançado por engano. A correção permanecerá no histórico.'
+};
+const statusOf = (s) => s.stage === 'start' ? 'Novo' : terms[s.stage][2];
+function action(s) {
+    if (s.stage === 'refer' && s.extra)
+        return 'resolve';
+    return Flow.transitions[s.stage][0];
+}
+function label(s, k) {
+    if (s.stage === 'miss' && k === 'schedule')
+        return 'Registrar reagendamento';
+    if (s.stage === 'order' && k === 'schedule')
+        return 'Agendamento direto';
+    if (s.stage === 'receive' && k === 'order')
+        return 'Pedido externo';
+    return terms[k][0];
+}
+function attention(s) {
+    return ['return', 'miss', 'report', 'review'].includes(s.stage) || s.extra;
+}
+const task = {
+    start: 'Novo caso', receive: 'Confirmar consulta', visit: 'Registrar pedido', order: 'Definir via de acesso',
+    send: 'Acompanhar regulação', return: 'Corrigir documentação', fix: 'Reenviar pedido', resend: 'Acompanhar regulação',
+    authorize: 'Confirmar agendamento', schedule: 'Verificar presença', miss: 'Acompanhar reagendamento',
+    attend: 'Confirmar realização', perform: 'Acompanhar laudo', report: 'Revisar laudo', review: 'Comunicar o paciente',
+    communicate: 'Documentar seguimento', plan: 'Avaliar contrarreferência', refer: 'Verificar encerramento',
+    close: 'Caso encerrado', cancel: 'Fluxo cancelado'
+};
+function owner(s) {
+    return ['close', 'cancel'].includes(s.stage) ? 'Arquivo' : roles[Flow.role(action(s))];
+}
+function hint(s) {
+    switch (s.stage) {
+        case 'report': return 'Versão ' + s.version + ' disponível. A revisão médica ainda não foi registrada.';
+        case 'review': return 'Revisão registrada. Comunicação ainda sem confirmação.';
+        case 'miss': return 'A falta mantém a solicitação em aberto.';
+        case 'return': return 'A regulação solicitou uma correção documental.';
+        case 'plan': return 'Registre a emissão se aplicável ou justifique o encerramento.';
+        case 'refer':
+        case 'close': return 'Continuidade na origem sem confirmação.';
+        case 'cancel': return 'Desistência documentada. O histórico foi preservado.';
+        case 'receive': return 'Se o pedido já veio da origem, registre o pedido externo.';
+        case 'order': return 'O agendamento direto dispensa o envio à regulação.';
+        default: return statusOf(s) + '.';
+    }
+}
+const icons = {
+    plus: 'M12 5v14M5 12h14', search: 'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 6 6',
+    check: 'm5 12 4 4L19 6', clock: 'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM12 7v5l3 2',
+    list: 'M8 6h13M8 12h13M8 18h13M3 6h1M3 12h1M3 18h1',
+    file: 'M6 3h8l5 5v13H5V3h1Zm7 0v6h6M9 13h6M9 17h4',
+    flask: 'M9 3h6M10 3v6l-6 10q0 2 2 2h12q2 0 2-2L14 9V3M8 14h8',
+    chart: 'M4 3v17h17M9 15v-5m5 5V5m5 10v-3',
+    person: 'M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM5 21v-2a7 5 0 0 1 14 0v2',
+    arrow: 'M5 12h14m-6-6 6 6-6 6', more: 'M5 12h.2m6.8 0h.2m6.8 0h.2',
+    right: 'm9 6 6 6-6 6', back: 'm15 6-6 6 6 6', alert: 'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM12 7v6m0 3v.3',
+    print: 'M7 8V3h10v5M7 17H3V9h18v8h-4M7 14h10v7H7z',
+    history: 'M3 10a9 9 0 1 1 1 7M3 4v6h6m3-3v5l4 2'
+};
+function ico(k) {
+    return `<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${k === 'more' ? 3.5 : 1.8}" stroke-linecap="round" stroke-linejoin="round"><path d="${icons[k]}"/></svg>`;
+}
+
+;
+"use strict";
+// Adaptador local. Um minuto sintético por ação, sem relógio do dispositivo.
+var Demo;
+(function (Demo) {
+    const base = Date.UTC(2026, 11, 18, 17, 20);
+    let cursor = 0;
+    Demo.instant = (m) => new Date(base + m * 60000).toISOString();
+    Demo.next = () => Demo.instant(++cursor);
+    function date(t) {
+        const d = new Date(Date.parse(t) - 10800000).toISOString();
+        return d.slice(8, 10) + '/' + d.slice(5, 7) + ' · ' + d.slice(11, 16);
+    }
+    Demo.date = date;
+    const full = ['receive', 'visit', 'order', 'send', 'authorize', 'schedule', 'attend', 'perform', 'report', 'review', 'communicate', 'plan', 'refer', 'close'];
+    const times = [-20160, -14400, -14370, -14300, -10080, -7200, -2950, -2880, 0, 50, 95, 100, 105, 120];
+    function seed(n, until, ago, other) {
+        const path = full.slice(0, until);
+        if (other)
+            path.push(other);
+        return path.reduce((s, k, i) => Flow.apply(s, Flow.make(s, k, Demo.instant(times[i] - times[path.length - 1] - ago), Flow.reasons[k])), Flow.initial('AM' + n));
+    }
+    function reset() {
+        cursor = 0;
+        return [seed(104, 9, 0), seed(103, 4, 68, 'return'), seed(102, 6, 165, 'miss'),
+            seed(101, 8, 1430), seed(100, 4, 1600), seed(99, 10, 1720)];
+    }
+    Demo.reset = reset;
+    Demo.cases = reset();
+})(Demo || (Demo = {}));
+
+;
+"use strict";
+var Shift;
+(function (Shift) {
+    const root = document.querySelector('#ps');
+    const $ = (s) => root.querySelector(s);
+    const labels = { QP: 'Queixa principal', HDA: 'História da doença atual', HPP: 'História pregressa', EXAME: 'Exame físico', EXAMES: 'Exames', HD: 'Hipótese diagnóstica', CONDUTA: 'Conduta' };
+    const phases = ['Atendimento', 'Exames', 'Reavaliação', 'Alta', 'Internação'];
+    function make(id, status = phases[0], pending = '') {
+        const offset = id <= 103 ? (104 - id) * 15 * 60000 : 0;
+        return { id, status, pending, created: new Date(Date.now() - offset).toISOString(), events: [], resolved: [], draft: '', update: '' };
+    }
+    let visits, current, view, query = '';
+    const esc = (s) => s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
+    const time = (s) => new Date(s).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+    const pending = (v) => !!v.pending || !!v.draft.trim() || !!v.update.trim();
+    const closed = (v) => ['Alta', 'Internação'].includes(v.status);
+    const relevant = (v) => !closed(v) || pending(v);
+    const code = (v) => 'PS-' + v.id;
+    function reset() {
+        visits = [make(103, 'Exames', 'Conferir disponibilidade do resultado'), make(102, 'Reavaliação', 'Registrar nova avaliação'), make(101)];
+        current = visits[0];
+        query = '';
+        view = 'list';
+        render();
+    }
+    Shift.reset = reset;
+    function queue() {
+        return visits.filter(v => code(v).toLowerCase().includes(query.toLowerCase())).map(v => `<button class="row" data-visit="${v.id}" aria-pressed="${current === v}"><span><b>${code(v)}</b><time>${time(v.created)}</time></span>
+      <span class="status"><i class="dot ${pending(v) ? 'amber' : 'teal'}"></i>${v.status}${pending(v) ? ' · pendência' : ''}</span></button>`).join('') || '<p class="empty">Nenhum caso encontrado.</p>';
+    }
+    function passage() {
+        const list = visits.filter(relevant);
+        return `<article class="box padded"><h2>Passagem de caso</h2><p>Inclui altas e internações com pendência ou rascunho.</p>${list.map(v => `<section class="pass-row"><div class="line"><h3>${code(v)} · ${v.status}</h3><button data-visit="${v.id}">Abrir ${ico('right')}</button></div>
+      <p>Queixa · ${esc(v.QP?.trim() || 'Não informada')}<br>Hipótese · ${esc(v.HD?.trim() || 'Não informada')}<br>Exames · ${esc(v.EXAMES?.trim() || 'Não informados')}<br>Conduta · ${esc(v.CONDUTA?.trim() || 'Não informada')}<br>Última reavaliação · ${esc(v.events.at(-1)?.text || 'Sem registro')}</p>
+      <strong>Pendência · ${esc(v.pending || 'Sem registro')}</strong>${v.draft.trim() || v.update.trim() ? '<p>Há um rascunho não confirmado.</p>' : ''}</section>`).join('') || '<p>Nenhum caso em aberto.</p>'}</article>`;
+    }
+    function editor() {
+        const v = current;
+        return `<article class="box padded ps-editor"><div class="line"><h2>${code(v)}</h2>
+      <label>Etapa <select id="phase">${phases.map(s => `<option ${v.status === s ? 'selected' : ''}>${s}</option>`).join('')}</select></label></div>
+      <div class="action"><div class="lead"><span class="symbol">${ico('clock')}</span><div><strong>${v.pending ? 'Pendência aberta' : 'Próximo passo'}</strong>
+      ${v.pending ? `<p>${esc(v.pending)}</p>` : '<p>Registre uma pendência se houver.</p>'}</div></div>
+      ${v.pending ? '<button data-resolve>Marcar resolvida</button>' : `<div class="buttons"><input autocomplete="off" id="next-task" maxlength="150" aria-label="Pendência fictícia" placeholder="Pendência fictícia" value="${esc(v.draft)}"><button data-set>Adicionar</button></div>`}</div>
+      <div class="line"><h3>Atendimento</h3><button data-text class="bare">${ico('file')} Ver evolução</button></div>
+      <div class="fields">${headings.map(k => `<label class="${['QP', 'HDA', 'CONDUTA'].includes(k) ? 'wide' : ''}">${labels[k]}${k === 'HDA' && v.events.length ? ' · admissão preservada' : ''}
+      <textarea rows="${k === 'QP' ? 1 : 2}" data-note="${k}" maxlength="3000" autocomplete="off" spellcheck="false" placeholder="Não informado" ${k === 'HDA' && v.events.length ? 'readonly' : ''}>${esc(v[k] || '')}</textarea></label>`).join('')}</div>
+      <h3>Reavaliações</h3><textarea rows="2" id="reassessment" aria-label="Nova reavaliação" autocomplete="off" spellcheck="false" maxlength="3000" placeholder="Alterações, resultados ou nova conduta">${esc(v.update)}</textarea>
+      <button data-add class="primary">Registrar reavaliação</button>
+      ${v.events.map(e => `<p>${time(e.at)} · ${esc(e.text)}</p>`).join('')}
+      ${v.resolved.length ? `<details><summary>Pendências resolvidas (${v.resolved.length})</summary>${v.resolved.map((t, i) => '<p>' + esc(t) + '</p>' + (!v.pending ? '<button data-reopen="' + i + '">Reabrir pendência</button>' : '')).join('')}</details>` : ''}
+      </article>`;
+    }
+    function render() {
+        root.innerHTML = `<div class="heading"><h1>Meu plantão</h1><div class="buttons">
+    <button data-pass>${ico(view === 'list' ? 'list' : 'back')}${view === 'list' ? 'Passagem de caso' : 'Voltar ao plantão'}</button>
+    <button data-fresh class="primary">${ico('plus')} Novo atendimento</button></div></div>
+    <p class="notice">Pronto-socorro · Use apenas dados fictícios. O conteúdo fica na memória desta aba.</p>` +
+            (view === 'pass' ? passage() : view === 'text' ? `<article class="box padded"><h2>Evolução · ${code(current)}</h2><p>Prévia fictícia para revisão. NA indica informação ausente.</p><pre>${esc(evolution(current))}</pre></article>` :
+                `<div class="workspace"><section class="queue box"><div class="line"><h2>Atendimentos <span class="count">${visits.length}</span></h2></div>
+      <label class="search">${ico('search')}<input id="ps-find" autocomplete="off" placeholder="Buscar por número" aria-label="Buscar atendimento" inputmode="numeric" maxlength="5" value="${esc(query)}"><kbd>/</kbd></label>
+      <div id="ps-rows">${queue()}</div></section>${editor()}</div>`);
+    }
+    function start() {
+        reset();
+        root.addEventListener('click', e => {
+            const b = e.target.closest('button');
+            if (!b || e.detail > 1)
+                return;
+            const d = b.dataset;
+            if (d.fresh !== undefined) {
+                current = make(101 + visits.length);
+                visits.unshift(current);
+                query = '';
+                view = 'list';
+            }
+            else if (d.visit) {
+                current = visits.find(v => v.id === Number(d.visit));
+                view = 'list';
+                query = '';
+            }
+            else if (d.pass !== undefined)
+                view = view === 'list' ? 'pass' : 'list';
+            else if (d.text !== undefined)
+                view = 'text';
+            else if (d.resolve !== undefined) {
+                current.resolved.push(current.pending);
+                current.pending = '';
+            }
+            else if (d.reopen !== undefined && !current.pending) {
+                current.pending = current.resolved.splice(Number(d.reopen), 1)[0];
+            }
+            else if (d.set !== undefined) {
+                if (!current.draft.trim())
+                    return $('#next-task')?.focus();
+                current.pending = current.draft.trim();
+                current.draft = '';
+            }
+            else if (d.add !== undefined) {
+                if (!current.update.trim())
+                    return $('#reassessment')?.focus();
+                current.events.push({ at: new Date().toISOString(), text: current.update.trim() });
+                current.update = '';
+            }
+            else
+                return;
+            render();
+            if (d.fresh !== undefined)
+                $('[data-note="QP"]')?.focus();
+            else if (d.visit || d.pass !== undefined || d.text !== undefined)
+                window.scrollTo(0, 0);
+        });
+        root.addEventListener('input', e => {
+            const el = e.target;
+            if (el.id === 'ps-find') {
+                query = el.value.replace(/\D/g, '');
+                el.value = query;
+            }
+            if (el.dataset.note)
+                current[el.dataset.note] = el.value;
+            if (el.id === 'next-task')
+                current.draft = el.value;
+            if (el.id === 'reassessment')
+                current.update = el.value;
+            $('#ps-rows').innerHTML = queue();
+        });
+        root.addEventListener('change', e => {
+            const el = e.target;
+            if (el.id === 'phase' && phases.includes(el.value)) {
+                current.status = el.value;
+                render();
+                $('#phase')?.focus();
+            }
+        });
+        document.addEventListener('keydown', e => {
+            if (root.hidden || view !== 'list')
+                return;
+            if (e.key === '/' && !['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) {
+                e.preventDefault();
+                $('#ps-find')?.focus();
+            }
+            if (e.key === 'Enter' && e.target === $('#ps-find'))
+                $('#ps-rows button')?.click();
+        });
+    }
+    Shift.start = start;
+})(Shift || (Shift = {}));
+
+;
+"use strict";
+var App;
+(function (App) {
+    let cases = Demo.cases;
+    let current = cases[0], tab = 0, filter = '', scope = 0, more = false, confirm = null, showSim = false;
+    const root = document.querySelector('#amb-body');
+    const $ = (sel) => document.querySelector(sel);
+    const tabs = ['Assistencial', 'Operacional', 'Analítica'];
+    const id = (s) => s.caseId.replace('AM', 'AM-');
+    const stamp = (s) => Demo.date(s.history.at(-1).occurredAt);
+    const cls = (s) => attention(s) ? 'amber' : owner(s) === 'Arquivo' ? 'gray' : 'teal';
+    const dot = (s) => `<i class="dot ${cls(s)}"></i>`;
+    const stages = ['Solicitação', 'Regulação', 'Exame', 'Laudo', 'Seguimento'];
+    function progress(s) {
+        const path = Measures.active(s);
+        const index = [['receive', 'visit'], ['order', 'send', 'return', 'fix', 'resend'], ['authorize', 'schedule', 'miss', 'attend', 'perform'], ['report', 'review'], ['communicate', 'plan', 'refer']].findIndex(l => l.includes(s.stage));
+        if (s.stage === 'cancel')
+            return '';
+        return '<ol class="progress">' + stages.map((name, i) => {
+            const done = index < 0 || i < index;
+            const via = i === 1 && done && !path.some(e => e.kind === 'send');
+            return `<li class="${via ? 'skip' : done ? 'done' : index === i ? 'now' : ''}" ${i === index ? 'aria-current="step"' : ''}><span>${via ? '–' : done ? ico('check') : i + 1}</span>${via ? 'Via direta' : name}</li>`;
+        }).join('') + '</ol>';
+    }
+    const button = (key, primary = false) => `<button data-kind="${key}" class="${primary ? 'primary' : ''}">${label(current, key)} ${primary ? ico('arrow') : ''}</button>`;
+    function panel(s) {
+        if (confirm)
+            return `<section class="action confirm"><div class="line"><strong>${label(s, confirm)} · ${id(s)}</strong><small>${roles[Flow.role(confirm)]} · simulação</small></div>
+      <p>${prompts[confirm]} ${confirm === 'undo' ? 'Invalidar “' + terms[s.history.at(-1).kind][1] + '”.' : ''}</p>
+      <div class="buttons"><button data-back>Voltar</button><button class="primary" data-commit>Confirmar registro</button></div></section>`;
+        const main = action(s), allowed = Flow.allowed(s);
+        const alt = allowed.filter(k => k !== main && !['cancel', 'undo', 'add', 'amend', 'resolve'].includes(k));
+        const secondary = allowed.filter(k => k !== main && !alt.includes(k) && k !== 'resolve');
+        const extra = s.extra && main !== 'resolve' ? `<aside>${ico('alert')} Encaminhamento adicional em aberto ${button('resolve')}</aside>` : '';
+        return extra + `<section class="action"><div class="lead"><span class="symbol">${ico(s.stage === 'report' ? 'file' : 'clock')}</span><div><strong>${main === 'resolve' ? 'Resolver encaminhamento adicional' : task[s.stage]}</strong><p>${hint(s)}</p></div></div>
+      <div class="buttons">${alt.map(k => button(k)).join('')}${button(main, true)}</div></section>
+      <div class="options"><button class="bare" data-more aria-expanded="${more}">${ico('more')} Outras ações</button>
+      ${more ? secondary.map(k => button(k)).join('') : ''}</div>`;
+    }
+    function history(s) {
+        const undone = new Set(s.history.filter(e => e.kind === 'undo').map(e => e.previous));
+        return `<div class="line hist"><h3>Histórico <span class="count">${s.history.length}</span></h3><button class="bare" data-print>${ico('print')} Imprimir</button></div>
+    <div class="timeline">${[...s.history].reverse().map(e => `<details>
+      <summary><span class="point"></span><span class="event">${terms[e.kind][1]}${undone.has(e.id) ? ' · invalidado' : ''}${e.version ? ' · v' + e.version : ''}</span>
+      <small>${roles[e.role]}</small><time>${Demo.date(e.occurredAt)}</time>${ico('right')}</summary>
+      <div class="proof">${prompts[e.kind]}<br>Simulação · ${e.id} · esquema ${e.schema} · anterior ${e.previous ?? '—'}<br>
+      Ocorrido ${e.occurredAt} · Registrado ${e.recordedAt}</div>
+      </details>`).join('')}</div>`;
+    }
+    function matched() {
+        return cases.filter(c => (!scope || scope === 1 && attention(c) || scope === 2 && owner(c) === 'Arquivo') && c.caseId.includes(filter));
+    }
+    function rows() {
+        return matched().map(c => `<button class="row" data-case="${c.caseId}" aria-pressed="${current === c}"><span><b>${id(c)}</b><time>${stamp(c)}</time></span>
+    <span class="status">${dot(c)}${statusOf(c)}${c.extra ? ' + 1' : ''}</span></button>`).join('') || '<p class="empty">Nenhum caso neste filtro.</p>';
+    }
+    function care(s) {
+        return `<div class="workspace"><section class="queue box" aria-label="Fila de casos">
+    <div class="line"><h2>Casos <span class="count">${cases.length}</span></h2>
+    <select aria-label="Filtrar casos" id="scope">${['Todos', 'Atenção', 'Arquivo'].map((x, i) => `<option value="${i}" ${scope === i ? 'selected' : ''}>${x}</option>`).join('')}</select></div>
+    <label class="search">${ico('search')}<input id="search" value="${filter}" inputmode="numeric" maxlength="5" placeholder="Buscar por número" aria-label="Buscar por número"><kbd>/</kbd></label>
+    <div id="rows">${rows()}</div></section>
+    <article class="box case" aria-label="Caso selecionado">
+    <button class="bare mobile" data-list>${ico('back')} Ver casos</button>
+    <div class="meta"><b>${id(s)}</b><span class="badge ${cls(s)}">${dot(s)}${statusOf(s)}</span></div>
+    <h2>PAAF de tireoide</h2>
+    <div class="sub">${ico('person')} ${owner(s)} <span>·</span> Entrada em ${Demo.date(s.history[0].occurredAt).slice(0, 5)}</div>
+    ${progress(s)}${panel(s)}${history(s)}</article></div>`;
+    }
+    function operational() {
+        return `<section class="box padded"><h2>Fila de acompanhamento</h2><p>Todos os casos da sessão, incluindo os arquivados. Horário simulado de Brasília.</p>
+    <div class="table"><table><thead><tr><th>Caso</th><th>Situação</th><th>Próxima ação</th><th>Responsável</th><th>Atualização</th></tr></thead><tbody>${cases.map(s => `<tr><td><button data-case="${s.caseId}">${id(s)} ${ico('right')}</button></td><td>${dot(s)} ${statusOf(s)}${s.extra ? ' + encaminhamento aberto' : ''}</td><td>${owner(s) === 'Arquivo' ? '—' : s.stage === 'refer' && s.extra ? 'Resolver encaminhamento' : task[s.stage]}</td><td>${owner(s)}</td><td>${stamp(s)}</td></tr>`).join('')}</tbody></table></div></section>`;
+    }
+    function stats() {
+        const m = Measures.snapshot(cases);
+        const rows = [['Casos abertos', m.open], ['Solicitações sem realização', m.pending], ['Laudos sem revisão', m.reports],
+            ['Revisões sem comunicação', m.contacts], ['Encaminhamentos adicionais abertos', m.extra],
+            ['Contrarreferências emitidas', m.referred], ['Cancelamentos vigentes', m.cancelled], ['Casos encerrados', m.closed]];
+        return `<div class="stats"><section class="box padded"><h2>Fluxo assistencial</h2><p>${cases.length} casos sintéticos · sessão atual</p>${rows.map(([x, y]) => `<div class="stat">${x}<strong>${y}</strong></div>`).join('')}</section>
+    <section class="box padded"><h2>Comparecimento</h2><p>Agendamentos com desfecho conhecido</p>
+    <div class="big">${typeof m.absence === 'number' ? num(m.absence) + '%' : 'Sem elegibilidade'}</div>de faltas
+    <div class="bar"><span style="width:${typeof m.absence === 'number' ? m.absence : 0}%"></span></div>
+    <p>${m.missed} faltas em ${m.known} registros de presença ou ausência. Reagendamentos podem gerar novas observações.</p>
+    <p>O envio de uma contrarreferência não confirma continuidade. Não há prazos pactuados para medir atrasos.</p></section></div>`;
+    }
+    function render() {
+        const head = ['Acompanhamento de exames', 'Operação ambulatorial', 'Indicadores e capacidade'][tab];
+        document.querySelectorAll('[data-tab]').forEach((el, i) => el.setAttribute('aria-pressed', String(tab === i)));
+        const sub = tab === 2 && planning ? planning.switcher(showSim) : tab === 0 ? `<button class="primary" data-new>${ico('plus')} Novo caso</button>` : '';
+        root.innerHTML = `<div class="heading"><h1 tabindex="-1">${head}</h1>${sub}</div>` +
+            (tab === 0 ? care(current) : tab === 1 ? operational() : showSim && planning ? planning.render() : stats());
+        if (tab === 2 && showSim)
+            planning?.refresh();
+    }
+    function reset() { confirm = null; more = false; }
+    function announce(t) { $('#live').textContent = t; }
+    function openCase(s) {
+        reset();
+        current = s;
+        tab = 0;
+        filter = '';
+        scope = 0;
+        document.body.classList.remove('listing');
+        render();
+        $('.case h2').setAttribute('tabindex', '-1');
+        $('.case h2').focus({ preventScroll: true });
+        window.scrollTo(0, 0);
+    }
+    function commit() {
+        if (!confirm)
+            return;
+        try {
+            const k = confirm;
+            const s = Flow.apply(current, Flow.make(current, k, Demo.next(), Flow.reasons[k]));
+            cases.splice(cases.indexOf(current), 1);
+            cases.unshift(s);
+            openCase(s);
+            announce(terms[k][1] + '. ' + statusOf(s));
+            $('.case h2')?.focus({ preventScroll: true });
+        }
+        catch {
+            announce('Registro recusado. Confira o histórico.');
+            $('.confirm p').textContent = 'Registro recusado. Confira o histórico.';
+        }
+    }
+    function resetSession() {
+        reset();
+        tab = 0;
+        filter = '';
+        scope = 0;
+        showSim = false;
+        planning?.reset();
+        cases = Demo.reset();
+        current = cases[0];
+        render();
+    }
+    App.resetSession = resetSession;
+    function pause() {
+        if (confirm) {
+            reset();
+            render();
+        }
+        document.body.classList.remove('listing');
+    }
+    App.pause = pause;
+    function start() {
+        $('#perspectives').innerHTML = tabs.map((t, i) => `<button data-tab="${i}">${ico(['file', 'list', 'chart'][i])}${t}</button>`).join('');
+        render();
+        document.addEventListener('click', e => {
+            if ($('#amb').hidden)
+                return;
+            const b = e.target.closest('button');
+            if (!b || e.detail > 1)
+                return;
+            const d = b.dataset;
+            if (d.tab) {
+                tab = +d.tab;
+                reset();
+                document.body.classList.remove('listing');
+                render();
+            }
+            if (d.case)
+                openCase(cases.find(c => c.caseId === d.case));
+            if (d.list !== undefined) {
+                if (matchMedia('(max-width:760px)').matches)
+                    document.body.classList.add('listing');
+                $('#search')?.focus();
+            }
+            if (d.view && planning) {
+                showSim = !!+d.view;
+                render();
+                $(`[data-view="${d.view}"]`)?.focus();
+            }
+            if (d.new !== undefined) {
+                const s = Flow.initial('AM' + (99 + cases.length));
+                const c = Flow.apply(s, Flow.make(s, 'receive', Demo.next()));
+                cases.unshift(c);
+                openCase(c);
+                announce('Caso fictício criado. Encaminhamento recebido.');
+            }
+            if (d.more !== undefined) {
+                more = !more;
+                render();
+                $('[data-more]')?.focus();
+            }
+            if (d.kind) {
+                confirm = d.kind;
+                render();
+                $('[data-back]')?.focus();
+            }
+            if (d.back !== undefined) {
+                const k = confirm;
+                confirm = null;
+                render();
+                $(`[data-kind="${k}"]`)?.focus();
+            }
+            if (d.commit !== undefined)
+                commit();
+            if (d.print !== undefined)
+                window.print();
+            if (planning && d.restore !== undefined) {
+                planning.reset();
+                render();
+            }
+        });
+        document.addEventListener('input', e => {
+            if ($('#amb').hidden)
+                return;
+            const el = e.target;
+            if (el.id === 'search') {
+                filter = el.value.replace(/\D/g, '');
+                el.value = filter;
+                $('#rows').innerHTML = rows();
+            }
+            if (el.closest('#inputs'))
+                planning?.refresh();
+        });
+        document.addEventListener('change', e => {
+            if ($('#amb').hidden)
+                return;
+            const el = e.target;
+            if (el.id === 'scope') {
+                scope = +el.value;
+                $('#rows').innerHTML = rows();
+            }
+        });
+        document.addEventListener('keydown', e => {
+            if ($('#amb').hidden)
+                return;
+            if (e.repeat && ['Enter', ' '].includes(e.key)) {
+                e.preventDefault();
+                return;
+            }
+            if (e.key === 'Escape') {
+                if (document.body.classList.contains('listing')) {
+                    document.body.classList.remove('listing');
+                    $('[data-list]')?.focus();
+                }
+                else if (confirm)
+                    $('[data-back]')?.click();
+                else
+                    document.body.classList.remove('listing');
+            }
+            if (e.key === '/' && tab === 0) {
+                e.preventDefault();
+                if (matchMedia('(max-width:760px)').matches)
+                    document.body.classList.add('listing');
+                $('#search')?.focus();
+            }
+            if (e.key === 'Enter' && e.target === $('#search')) {
+                e.preventDefault();
+                $('#rows button')?.click();
+            }
+        });
+    }
+    App.start = start;
+})(App || (App = {}));
+
+;
+"use strict";
+/** Contagens agregadas. O núcleo não recebe elemento, texto, URL, identidade ou evento do navegador. */
+var Effort;
+(function (Effort) {
+    function create() {
+        let running = false, visible = false, last = 0, milliseconds = 0;
+        const counts = { activation: 0, edit: 0, switch: 0 };
+        function advance(now) {
+            if (!Number.isFinite(now) || now < last)
+                throw Error('Relógio inválido');
+            if (running && visible)
+                milliseconds += now - last;
+            last = now;
+        }
+        function clear() {
+            running = visible = false;
+            last = milliseconds = counts.activation = counts.edit = counts.switch = 0;
+        }
+        return Object.freeze({
+            clear,
+            start(now, shown) { clear(); advance(now); running = true; visible = shown; },
+            visibility(now, shown) { if (running) {
+                advance(now);
+                visible = shown;
+            } },
+            stop(now) { if (running) {
+                advance(now);
+                running = false;
+            } },
+            record(kind) {
+                if (running && visible && Object.hasOwn(counts, kind))
+                    counts[kind]++;
+            },
+            read(now) { advance(now); return Object.freeze({ ...counts, milliseconds, running }); }
+        });
+    }
+    Effort.create = create;
+})(Effort || (Effort = {}));
+Object.assign(globalThis, { Effort });
+
+;
+"use strict";
+const num = (n) => n === null ? 'Indefinido' : n.toLocaleString('pt-BR', { maximumFractionDigits: 2 });
+var Platform;
+(function (Platform) {
+    const byId = (id) => document.getElementById(id);
+    const dialog = byId('clear-dialog');
+    const modules = ['ps', 'aps', 'amb'];
+    function open(name) {
+        if (!modules.includes(name))
+            return;
+        App.pause();
+        for (const key of modules) {
+            byId(key).hidden = key !== name;
+            document.querySelector('[data-module="' + key + '"]').setAttribute('aria-pressed', String(key === name));
+        }
+        byId('live').textContent = byId(name).getAttribute('aria-label');
+        window.scrollTo(0, 0);
+    }
+    function clear() {
+        dialog.close();
+        Shift.reset();
+        App.resetSession();
+        Meter.clear();
+        byId('aps').dispatchEvent(new Event('clear-session'));
+        document.body.classList.remove('listing');
+        byId('live').textContent = 'Sessão limpa. Exemplos restaurados nos três módulos.';
+        byId('clear-session').focus();
+    }
+    function start() {
+        Shift.start();
+        App.start();
+        Meter.start();
+        document.querySelectorAll('[data-module]').forEach(b => b.onclick = () => open(b.dataset.module));
+        byId('clear-session').onclick = () => { dialog.showModal(); Meter.pause(); };
+        byId('stay').onclick = () => dialog.close();
+        byId('clear-all').onclick = clear;
+        window.addEventListener('pagehide', clear);
+        window.addEventListener('pageshow', e => { if (e.persisted)
+            clear(); });
+    }
+    Platform.start = start;
+})(Platform || (Platform = {}));
+var Meter;
+(function (Meter) {
+    const meter = Effort.create();
+    const dialog = document.querySelector('#meter-dialog');
+    const trigger = document.querySelector('#measure');
+    const toggle = document.querySelector('#meter-toggle');
+    const now = () => performance.now();
+    const shown = () => !document.hidden && !dialog.open && !document.querySelector('dialog[open]');
+    const sync = () => meter.visibility(now(), shown());
+    function update() {
+        const v = meter.read(now());
+        trigger.textContent = v.running ? 'Medindo' : 'Medição';
+        trigger.setAttribute('aria-pressed', String(v.running));
+        toggle.textContent = v.running ? 'Encerrar medição' : 'Iniciar nova medição';
+        document.getElementById('meter-data').innerHTML = [
+            ['Tempo com a aba visível', (v.milliseconds / 1000).toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + ' s'],
+            ['Ativações de controles', v.activation], ['Edições confirmadas', v.edit], ['Trocas de módulo', v.switch]
+        ].map(([k, x]) => `<div class="stat">${k}<b>${x}</b></div>`).join('');
+    }
+    function clear() { meter.clear(); dialog.close(); update(); }
+    Meter.clear = clear;
+    function start() {
+        trigger.onclick = () => { dialog.showModal(); sync(); update(); };
+        dialog.onclose = sync;
+        document.querySelector('#meter-back').onclick = () => dialog.close();
+        document.querySelector('#meter-clear').onclick = () => { meter.clear(); update(); };
+        toggle.onclick = () => {
+            if (meter.read(now()).running) {
+                meter.stop(now());
+                update();
+            }
+            else {
+                dialog.close();
+                meter.start(now(), shown());
+                update();
+            }
+        };
+        document.addEventListener('visibilitychange', sync);
+        document.querySelector('#clear-dialog').addEventListener('close', sync);
+        document.addEventListener('click', e => {
+            if (!e.isTrusted || !shown() || e.detail > 1)
+                return;
+            const el = e.target.closest('button,summary,input[type=checkbox],a');
+            if (!el || el.closest('dialog') || el === trigger || el.id === 'clear-session')
+                return;
+            meter.record('activation');
+            if (el.hasAttribute('data-module') && el.getAttribute('aria-pressed') === 'false')
+                meter.record('switch');
+        }, true);
+        document.addEventListener('change', e => {
+            if (e.isTrusted && shown() && e.target.matches('textarea:not([readonly]),input:not([type=checkbox]),select'))
+                meter.record('edit');
+        }, true);
+        update();
+    }
+    Meter.start = start;
+    function pause() { meter.visibility(now(), false); }
+    Meter.pause = pause;
+})(Meter || (Meter = {}));
+
+;
+Platform.start();</script></body></html>
